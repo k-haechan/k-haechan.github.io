@@ -116,6 +116,15 @@ function buildModal(p) {
           </div>`).join('')}
       </div>
 
+      ${p.video ? `
+      <div class="m-block">
+        <div class="m-block-head"><span class="m-block-num">▶</span><h3 class="m-block-title">발표 영상</h3></div>
+        <div class="m-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/${p.video.youtube}?rel=0" title="${p.name} 발표 영상" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+        ${p.video.caption ? `<p class="m-video-cap">${p.video.caption}</p>` : ''}
+      </div>` : ''}
+
       <div class="m-block">
         <div class="m-block-head"><span class="m-block-num">①</span><h3 class="m-block-title">개요 · 목적</h3></div>
         <p class="m-overview">${p.overview}</p>
