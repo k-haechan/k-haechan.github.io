@@ -113,6 +113,8 @@
 .doodle-speech {
   --speech-inset: 6px;
   --speech-width: min(214px, calc(100% - 2 * var(--speech-inset)));
+  --speech-shift: 0px;
+  --speech-right-limit: 100%;
   position: absolute;
   z-index: 1;
   inset-inline: 0;
@@ -120,9 +122,18 @@
   pointer-events: none;
 }
 
+.doodle-speech[data-speaker='orchestrator'] {
+  --speech-shift: 60px;
+  --speech-right-limit: max(100%, calc((100vw + 100%) / 2 - 8px));
+}
+
 .doodle-speech-bubble {
   position: relative;
-  left: clamp(var(--speech-inset), calc(var(--speaker-position) - var(--speech-width) / 2), calc(100% - var(--speech-inset) - var(--speech-width)));
+  left: clamp(
+    var(--speech-inset),
+    calc(var(--speaker-position) - var(--speech-width) / 2 + var(--speech-shift)),
+    calc(var(--speech-right-limit) - var(--speech-inset) - var(--speech-width))
+  );
   width: var(--speech-width);
   padding: 2px 6px;
   border: 1px solid var(--accent-border);
@@ -229,6 +240,7 @@
     height: 124px;
   }
 
+  .doodle-speech[data-speaker='orchestrator'] { --speech-width: min(178px, calc(100% - 2 * var(--speech-inset))); }
   .doodle-speech-bubble { font-size: 11px; }
   .doodle-replay { right: 6px; }
 }

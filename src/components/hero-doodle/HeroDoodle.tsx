@@ -55,7 +55,7 @@ export function HeroDoodle() {
       <h1 id="portfolioTitle" className="sr-only">김해찬 포트폴리오 — 만든 서비스와 해결한 문제</h1>
       <p className="sr-only" role="status">{active?.introduction}</p>
       {active && (
-        <div className="doodle-speech" key={active.id} aria-hidden="true"
+        <div className="doodle-speech" data-speaker={active.id} key={active.id} aria-hidden="true"
           style={{ '--speaker-position': `${(activeIndex + 0.5) / DOODLE_STAGES.length * 100}%` } as CSSProperties}>
           <div className="doodle-speech-bubble">
             {Array.from(active.introduction, (letter, index) => (
