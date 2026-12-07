@@ -15,7 +15,7 @@ export function StageCharacter({ stage, active, events }: StageCharacterProps) {
     <div className="doodle-entry">
       <button type="button" className="doodle-character" data-active={active} data-stage={stage.id}
         aria-label={stage.caption} {...events}>
-        <img src={stage.imageSrc} width="80" height="206" alt={stage.alt} draggable={false} />
+        <img src={`${stage.imageSrc}?v=2`} width="160" height="412" alt={stage.alt} draggable={false} />
       </button>
     </div>
   );
