@@ -159,7 +159,7 @@ section { position: relative; }
 .nav-button:hover, .nav-button:active { background: var(--neutral-pressed); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
-.hero-showcase { padding: clamp(94px, 12vh, 110px) 0 22px; scroll-margin-top: 0; }
+.hero-showcase { padding: clamp(108px, 12vh, 110px) 0 22px; scroll-margin-top: 0; }
 .gallery-wrap {
   --slide-width: min(66cqw, max(590px, calc((100svh - 420px) * 1.94)));
   --slide-ratio: 1.94;
@@ -268,7 +268,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); ou
 #carouselToggle[data-paused="true"] .play-icon { display: block; }
 
 @media (max-width: 680px) {
-  .hero-showcase { padding-top: 100px; }
+  .hero-showcase { padding-top: 111px; }
   .gallery-wrap { --slide-width: 81cqw; --slide-ratio: 1.36; }
   .gallery-stage { --peek-gap: 2px; }
   [data-project="hakku"] .gallery-frame img { object-position: 66% center; }

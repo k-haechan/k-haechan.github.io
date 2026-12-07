@@ -12,6 +12,7 @@ export function HeroDoodle() {
   const [tapped, setTapped] = useState<DoodleStage | null>(null);
   const active = hovered ?? focused ?? tapped;
   const activeIndex = active ? DOODLE_STAGES.indexOf(active) : -1;
+  const [firstLine, secondLine] = active?.introduction.map((line) => Array.from(line)) ?? [[], []];
 
   useEffect(() => {
     if (!tapped) return;
@@ -53,13 +54,17 @@ export function HeroDoodle() {
     <div className="hero-doodle" ref={root} onPointerDownCapture={(event) => { pointerType.current = event.pointerType; }}
       onKeyDown={(event) => { if (event.key === 'Escape') clearSelection(); }}>
       <h1 id="portfolioTitle" className="sr-only">김해찬 포트폴리오 — 만든 서비스와 해결한 문제</h1>
-      <p className="sr-only" role="status">{active?.introduction}</p>
+      <p className="sr-only" role="status">{active?.introduction.join(' ')}</p>
       {active && (
         <div className="doodle-speech" data-speaker={active.id} key={active.id} aria-hidden="true"
           style={{ '--speaker-position': `${(activeIndex + 0.5) / DOODLE_STAGES.length * 100}%` } as CSSProperties}>
           <div className="doodle-speech-bubble">
-            {Array.from(active.introduction, (letter, index) => (
-              <span key={index} style={{ '--letter-delay': `${index * 42}ms` } as CSSProperties}>{letter}</span>
+            {[firstLine, secondLine].map((line, lineIndex) => (
+              <div className="doodle-speech-line" key={lineIndex}>
+                {line.map((letter, index) => (
+                  <span key={index} style={{ '--letter-delay': `${(lineIndex * firstLine.length + index) * 42}ms` } as CSSProperties}>{letter}</span>
+                ))}
+              </div>
             ))}
           </div>
         </div>
