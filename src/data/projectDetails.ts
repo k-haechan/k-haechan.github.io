@@ -1,86 +1,46 @@
-/* ═══════════════════════════════════════════════════
-   포트폴리오 콘텐츠 데이터 (v2 — AX & README 기반 고도화)
-═══════════════════════════════════════════════════ */
+import { type ProjectId, type ProjectSummary, PROJECT_SUMMARIES } from './projects';
 
-const SKILLS = [
-  [
-    'AI 활용',
-    ['Claude', 'ChatGPT', 'Antigravity', 'Orca', 'Aside', 'Gemini', 'NotebookLM', 'Groq (Llama) API'],
-    ['Claude', 'ChatGPT', 'Antigravity', 'Orca', 'Aside', 'Gemini', 'NotebookLM'],
-  ],
-  ['Language', ['Java 21', 'Python', 'Go', 'C / C++'], ['Java 21']],
-  ['Backend', ['Spring Boot', 'Spring Security', 'Spring Data JPA', 'QueryDSL', 'FastAPI'], ['Spring Boot', 'Spring Security']],
-  ['Database', ['MySQL', 'PostgreSQL', 'Redis', 'MongoDB', 'H2 (test)', 'Flyway'], ['MySQL', 'Redis']],
-  ['Messaging & Realtime', ['Kafka (KRaft)', 'STOMP (WebSocket)', 'SSE'], ['Kafka (KRaft)', 'SSE']],
-  ['Infra & Cloud', ['AWS (EC2·S3·RDS·CloudFront·SSM)', 'Docker', 'Nginx', 'Terraform (IaC)'], ['AWS (EC2·S3·RDS·CloudFront·SSM)', 'Terraform (IaC)']],
-  ['CI/CD', ['GitHub Actions', 'Blue/Green 무중단 배포', 'OIDC · Secret 관리', '브랜치 보호 규칙'], ['GitHub Actions', 'Blue/Green 무중단 배포']],
-  ['Auth & Security', ['JWT (JJWT)', 'OAuth2 (Kakao)', 'HMAC-SHA256', 'BCrypt', 'BouncyCastle (PKI)'], ['JWT (JJWT)', 'BouncyCastle (PKI)']],
-  ['Test & Monitoring', ['JUnit5', 'Mockito', 'JaCoCo', 'JMeter', 'Prometheus', 'Grafana', 'k6'], ['JUnit5', 'JMeter']],
-  ['Frontend', ['Next.js', 'Vue 3', 'Thymeleaf', 'HTML / CSS'], []],
-  ['Docs & Collab', ['SpringDoc / Swagger', 'Git', 'Issue · PR Template', 'Slack', 'Notion'], []],
-];
+interface Metric {
+  val: string;
+  lab: string;
+}
 
-/* ── Current Focus: AI Workflow Control Patterns ── */
-const AX_PATTERNS = [
-  {
-    step: '01',
-    key: 'Intent',
-    ko: '의도 정의',
-    desc: '무엇을 왜 해결하는지 최종 목표와 성공 기준을 먼저 고정해 AI가 방향을 잃지 않도록 기준점을 세웁니다.',
-  },
-  {
-    step: '02',
-    key: 'Context',
-    ko: '맥락 구조화',
-    desc: '도메인 경계·제약 조건·기존 코드베이스의 사실관계를 선별해 주입함으로써 추측성 출력을 차단합니다.',
-  },
-  {
-    step: '03',
-    key: 'ADR',
-    ko: '아키텍처 결정 기록',
-    desc: '대안과 트레이드오프를 의사결정 기록으로 남겨 AI와 사람 모두가 동일한 설계 원칙 위에서 판단하게 합니다.',
-  },
-  {
-    step: '04',
-    key: 'Spec',
-    ko: '명세 구체화',
-    desc: 'API 계약·상태 전이·예외 경계 조건을 명확한 스펙으로 분리해 모호한 구현 여지를 제거합니다.',
-  },
-  {
-    step: '05',
-    key: 'Plan',
-    ko: '실행 계획 수립',
-    desc: '의존성과 리스크를 기준으로 검증 가능한 단위 작업 순서를 설계해 구현 전 사고 흐름을 점검합니다.',
-  },
-  {
-    step: '06',
-    key: 'Backlog',
-    ko: '작업 단위 분리',
-    desc: '지금 해결할 핵심 병목과 후속 과제를 분리해 컨텍스트 비대화와 범위 이탈(Scope Creep)을 막습니다.',
-  },
-  {
-    step: '07',
-    key: 'Guardrail',
-    ko: '검증 · 안전장치',
-    desc: '테스트·정적 규칙·보안 불변식 등 가드레일로 결과물을 자동 검증해 의도대로 동작함을 보증합니다.',
-  },
-];
+export interface GalleryImage {
+  src: string;
+  caption: string;
+}
 
-/* ── Projects (index 순: / 01 → / 04) ────────────── */
-const PROJECTS = [
-  {
-    id: 'hakku',
-    index: '/ 01',
-    coverPath: 'images/hakku/02-product-detail.png',
-    story: {
-      role: '결제 서버 설계 · 구현',
-      headline: '같은 주문의 결제 요청이 두 번 와도, 기록은 하나.',
-      introduction: '결제사에 승인을 요청하기 전에 서버가 발급한 주문 번호로 결제 기록을 먼저 남겼습니다. 같은 주문 번호와 금액으로 요청이 다시 들어오면 기존 기록을 반환합니다. 금액이 다르면 요청을 거절해 한 주문에 서로 다른 결제 내역이 생기는 것을 막았습니다.',
-      imageAlt: '학꾸 상품 상세 화면. 캐릭터 배지 사진 옆에 색상 선택지와 결제하기 버튼이 있습니다.',
-    },
+export interface ProjectHighlights {
+  title: string;
+  statsStrip?: Metric[];
+  roles?: { area: string; role: string; stack: string; summary: string }[];
+  flowTitle?: string;
+  flowSteps?: { label: string; text: string }[];
+  lectures?: { no: string; url: string; title: string; duration: string }[];
+  reviewPoints?: { topic: string; detail: string }[];
+}
+
+interface ProjectDetail {
+  type: string;
+  period: string;
+  badge?: string;
+  tagline: string;
+  stackMini: string;
+  originalCoverPath?: string;
+  overview: string;
+  links: { label: string; url: string }[];
+  metrics: Metric[];
+  highlights?: ProjectHighlights;
+  gallery?: GalleryImage[];
+  video?: { youtube: string; caption?: string };
+  problems: { tag: string; title: string; problem: string; solution: string; code?: string }[];
+  rationale: { tech: string; reason: string }[];
+  stack: string[];
+}
+
+const projectDetails: Record<ProjectId, ProjectDetail> = {
+  'hakku': {
     badge: 'SSAFY 최우수상 · 서울 17반 1등',
-    name: 'Hakku 학꾸',
-    sub: '결제 서버 · 스토리지 보안 · AI 챗봇',
     type: '팀 프로젝트 (페어프로그래밍)',
     period: '2026.05 — 2026.06',
     tagline:
@@ -115,9 +75,9 @@ const PROJECTS = [
       ],
     },
     gallery: [
-      { src: 'images/hakku/01-home.png', caption: '학꾸 홈 — 히어로 캐러셀 · 퍼스널컬러 진단 진입 · 상품/커뮤니티 밴드' },
-      { src: 'images/hakku/02-product-detail.png', caption: '상품 상세 — 옵션 선택 후 결제 서버(토스페이먼츠) 흐름 진입' },
-      { src: 'images/hakku/03-products.png', caption: '상품 목록 — 퍼스널컬러 기반 개인화 추천 커머스 화면' },
+      { src: '/images/hakku/01-home.png', caption: '학꾸 홈 — 히어로 캐러셀 · 퍼스널컬러 진단 진입 · 상품/커뮤니티 밴드' },
+      { src: '/images/hakku/02-product-detail.png', caption: '상품 상세 — 옵션 선택 후 결제 서버(토스페이먼츠) 흐름 진입' },
+      { src: '/images/hakku/03-products.png', caption: '상품 목록 — 퍼스널컬러 기반 개인화 추천 커머스 화면' },
     ],
     problems: [
       {
@@ -158,20 +118,8 @@ const PROJECTS = [
     ],
     stack: ['Java 17', 'Spring Boot 4.0', 'Spring Security', 'Spring Data JPA', 'Kafka (KRaft)', 'Flyway', 'JJWT', '토스페이먼츠', 'PostgreSQL 16', 'Redis 7', 'Go', 'FastAPI', 'OpenAI', 'Vue 3', 'Docker Compose', 'Nginx'],
   },
-
-  {
-    id: 'ssafy',
-    index: '/ 02',
-    coverPath: 'images/ssafy/service-quiz.png',
-    story: {
-      role: '스터디 플랫폼 백엔드 설계 · 운영',
-      headline: '강의 글 한 편을 복습 퀴즈로.',
-      introduction: '스터디원이 강의 글을 읽고 곧바로 이해도를 확인할 수 있도록, 게시글 본문에서 객관식 문항을 생성하는 기능을 만들었습니다. 문항과 선택지를 데이터베이스에 저장하고 제출한 답은 서버에서 채점해 각자의 시도 이력을 다시 볼 수 있게 했습니다.',
-      imageAlt: 'SSAFY Study Platform의 퀴즈 화면',
-    },
+  'ssafy': {
     badge: '실사용자 20명 · PR 리뷰 195건',
-    name: 'SSAFY Study Platform',
-    sub: 'AI 퀴즈 · SSE 알림 플랫폼 & 하이브리드 스터디 운영',
     type: '1인 백엔드 · 스터디 리딩',
     period: '2026.02 — 2026.03',
     tagline:
@@ -221,12 +169,12 @@ const PROJECTS = [
       ],
     },
     gallery: [
-      { src: 'images/ssafy/service-curriculum.png', caption: '스터디 & 커리큘럼 — 주차별 커리큘럼과 마크다운 강의 목록' },
-      { src: 'images/ssafy/service-post.png', caption: '강의 포스트 — 마크다운 본문 · 코드 블록 · AI 퀴즈 진입' },
-      { src: 'images/ssafy/service-quiz.png', caption: 'AI 퀴즈 — Groq(Llama 3.3-70B) 기반 포스트 자동 생성 객관식 퀴즈 및 자동 채점' },
-      { src: 'images/ssafy/service-notifications.png', caption: '실시간 알림 (SSE) — 새 공지·강의·퀴즈 생성 시 헤더 실시간 수신' },
-      { src: 'images/ssafy/study-youtube-lectures.png', caption: 'YouTube 온라인 강의 채널 — 직접 제작·업로드한 백엔드 기초 & 실습 강의 5편' },
-      { src: 'images/ssafy/study-pr-review-architecture.png', caption: 'PR 인라인 코드리뷰 사례 — 레이어 책임 · RESTful 설계 · 상태코드 피드백 루프' },
+      { src: '/images/ssafy/service-curriculum.png', caption: '스터디 & 커리큘럼 — 주차별 커리큘럼과 마크다운 강의 목록' },
+      { src: '/images/ssafy/service-post.png', caption: '강의 포스트 — 마크다운 본문 · 코드 블록 · AI 퀴즈 진입' },
+      { src: '/images/ssafy/service-quiz.png', caption: 'AI 퀴즈 — Groq(Llama 3.3-70B) 기반 포스트 자동 생성 객관식 퀴즈 및 자동 채점' },
+      { src: '/images/ssafy/service-notifications.png', caption: '실시간 알림 (SSE) — 새 공지·강의·퀴즈 생성 시 헤더 실시간 수신' },
+      { src: '/images/ssafy/study-youtube-lectures.png', caption: 'YouTube 온라인 강의 채널 — 직접 제작·업로드한 백엔드 기초 & 실습 강의 5편' },
+      { src: '/images/ssafy/study-pr-review-architecture.png', caption: 'PR 인라인 코드리뷰 사례 — 레이어 책임 · RESTful 설계 · 상태코드 피드백 루프' },
     ],
     problems: [
       {
@@ -266,21 +214,9 @@ const PROJECTS = [
     ],
     stack: ['Java 21', 'Spring Boot 4.0.3', 'Spring Security', 'JWT (JJWT)', 'MySQL 8.0', 'Redis 7', 'Flyway', 'Groq API (Llama 3.3-70B)', 'AWS S3 · EC2 · RDS · SSM', 'SSE', 'Nginx (Blue/Green)', 'GitHub Actions', 'GHCR', 'Docker', 'SpringDoc'],
   },
-
-  {
-    id: 'sns',
-    index: '/ 03',
-    coverPath: 'images/sns-preview.webp',
-    originalCoverPath: 'images/sns_thumbnail.png',
-    story: {
-      role: '개인 프로젝트 · 백엔드 및 인프라',
-      headline: '링크를 알아도 비공개 사진은 열 수 없게.',
-      introduction: '이미지 업로드와 조회에 서로 다른 권한을 적용했습니다. 업로드할 때는 짧게 유효한 S3 주소를 발급하고, 조회할 때는 CloudFront가 서명 쿠키를 확인합니다. 비공개 파일 주소만 전달받은 사람은 사진을 열 수 없습니다.',
-      imageAlt: 'SNS Service에서 사용한 AWS 인프라 구성도',
-    },
+  'sns': {
+    originalCoverPath: '/images/sns_thumbnail.png',
     badge: 'AWS SDK 오픈소스 기여 #6127',
-    name: 'SNS Service',
-    sub: '실시간 소셜 네트워킹 백엔드 · 통합 IaC',
     type: '1인 풀사이클 프로젝트',
     period: '2025.07 — 2025.09',
     tagline:
@@ -339,20 +275,8 @@ const PROJECTS = [
     ],
     stack: ['Java 21', 'Spring Boot 3.5.3', 'Spring Security', 'JWT', 'QueryDSL', 'MySQL', 'MongoDB', 'Redis', 'Flyway', 'AWS S3 · CloudFront · EC2 · RDS', 'STOMP', 'SSE', 'Terraform', 'GitHub Actions', 'Docker', 'JUnit5', 'Mockito', 'JaCoCo'],
   },
-
-  {
-    id: 'cotree',
-    index: '/ 04',
-    coverPath: 'images/cotree_thumbnail.png',
-    story: {
-      role: '리뷰 조회 병목 분석 · 쿼리 개선',
-      headline: '리뷰 목록을 열 때마다 다시 세던 쿼리를 없애다.',
-      introduction: '리뷰 목록이 느려 실행 계획을 살펴보니, 페이지를 넘길 때마다 리뷰 수를 다시 세고 있었습니다. 리뷰를 등록할 때 개수를 갱신하고 조회 조건과 정렬 순서에 맞춰 복합 인덱스를 만들었습니다. 필요한 열만 읽도록 바꾼 뒤 부하 시험에서 P95 응답 시간 500ms 목표를 충족했습니다.',
-      imageAlt: 'Cotree 팀의 개발자 교육 플랫폼 발표 표지',
-    },
+  'cotree': {
     badge: '리뷰 조회 속도 2배+ 개선',
-    name: 'Cotree',
-    sub: '회원·인증 도메인 & 리뷰 조회 성능 최적화',
     type: '팀 프로젝트 (5인)',
     period: '2025.03 — 2025.05',
     tagline:
@@ -424,4 +348,8 @@ const PROJECTS = [
     ],
     stack: ['Java 21', 'Spring Boot 3.4.4', 'Spring Security', 'JJWT 0.12.6', 'OAuth 2.0 (Kakao)', 'Spring Data JPA', 'QueryDSL 5.0', 'MySQL 8.0', 'Redis 7.4', 'Flyway', 'Spring Mail (@Async)', 'JMeter', 'Prometheus', 'Grafana', 'JUnit 5', 'JaCoCo'],
   },
-];
+};
+
+export type Project = ProjectSummary & ProjectDetail;
+
+export const PROJECTS: Project[] = PROJECT_SUMMARIES.map((project) => ({ ...project, ...projectDetails[project.id] }));

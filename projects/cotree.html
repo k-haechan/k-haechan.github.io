@@ -14,27 +14,9 @@
   <title>Cotree — 김해찬 포트폴리오</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <link rel="stylesheet" href="../portfolio.css">
 </head>
 <body class="subpage-body">
-  <div id="scrollProgress" class="scroll-progress"></div>
-
-  <nav id="nav" class="subpage-nav">
-    <a href="../index.html#projects" class="nav-brand">김해찬<span class="dot">.</span></a>
-    <div class="subnav-switcher" id="projNavSwitcher" aria-label="프로젝트 빠른 이동"></div>
-    <a href="../profile.html" class="nav-button">profile <span class="nav-chevron" aria-hidden="true"></span></a>
-  </nav>
-
-  <main id="projectDetailRoot" data-project-id="cotree"></main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <a href="../index.html" class="footer-brand">김해찬<span class="dot">.</span></a>
-      <span class="footer-note">© 2026 Kim Haechan · Backend Developer &amp; AX</span>
-    </div>
-  </footer>
-
-  <script src="../portfolio-data.js"></script>
-  <script src="../project-page.js"></script>
+  <div id="root" data-project-id="cotree"></div>
+  <script type="module" src="/src/pages/project.tsx"></script>
 </body>
 </html>

@@ -1,0 +1,243 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hero-doodle {
+  --ground-offset: 22px;
+  --sprite-height: 104px;
+  --orbit-delay: 1450ms;
+  --orbit-width: 101px;
+  --orbit-height: 66px;
+  --orbit-size: 22px;
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 152px;
+  margin-inline: auto;
+}
+
+.doodle-ground {
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--ground-offset);
+  border-block-start: 1px solid #e5e7eb;
+}
+
+.doodle-lineup {
+  position: absolute;
+  inset: 0 0 calc(var(--ground-offset) + 1px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.doodle-slot {
+  position: relative;
+  min-width: 0;
+}
+
+.doodle-entry {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  animation: stage-pop-in 420ms var(--enter-delay) both;
+}
+
+.doodle-character,
+.doodle-orb,
+.doodle-replay {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.doodle-character {
+  display: grid;
+  place-items: end center;
+  width: max(44px, calc(var(--sprite-height) * 80 / 206));
+  height: var(--sprite-height);
+  pointer-events: auto;
+  transition: transform 180ms var(--feedback-easing);
+}
+
+.doodle-character img {
+  display: block;
+  width: calc(var(--sprite-height) * 80 / 206);
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.doodle-character[data-active='true'] {
+  transform: translateY(-4px);
+}
+
+.doodle-arrow {
+  position: absolute;
+  bottom: calc(var(--sprite-height) / 2);
+  left: 0;
+  color: #d4d4d8;
+  font-size: 18px;
+  line-height: 1;
+  translate: -50% 50%;
+  animation: doodle-fade-in 300ms var(--enter-delay) both;
+}
+
+.doodle-caption {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  max-width: calc(100% - 16px);
+  padding-inline: 5px;
+  overflow: hidden;
+  color: var(--ink-2);
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  translate: -50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 130ms;
+}
+
+.doodle-caption[data-visible='true'] {
+  opacity: 1;
+}
+
+.doodle-pulse {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 45px;
+  height: 9px;
+  border: 1px solid var(--brand);
+  border-radius: 50%;
+  translate: -50%;
+  pointer-events: none;
+  animation: orange-pulse 550ms var(--orbit-delay) both;
+}
+
+.doodle-orbit {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: calc((var(--sprite-height) - var(--orbit-height)) / 2 + 3px);
+  width: var(--orbit-width);
+  height: var(--orbit-height);
+  translate: -50%;
+  pointer-events: none;
+  animation: doodle-fade-in 550ms var(--orbit-delay) both;
+}
+
+.doodle-orbit-position {
+  position: absolute;
+  inset: 0 auto auto 0;
+  offset-path: ellipse(50% 50% at 50% 50%);
+  offset-rotate: 0deg;
+  offset-distance: var(--orb-phase);
+  animation: orb-orbit 20s linear var(--orbit-delay) infinite backwards;
+}
+
+.doodle-orbit[data-paused='true'] .doodle-orbit-position {
+  animation-play-state: paused;
+}
+
+.doodle-orb {
+  display: grid;
+  place-items: center;
+  width: var(--orbit-size);
+  height: var(--orbit-size);
+  border: 1px solid var(--accent-border);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: auto;
+  transition: scale 160ms var(--feedback-easing);
+}
+
+.doodle-orb[data-group='execution'] {
+  border-color: #c3d5ed;
+  background: #edf5ff;
+  color: #285184;
+}
+
+.doodle-orb[data-active='true'] { scale: 1.16; }
+
+.doodle-replay {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-width: 30px;
+  height: 22px;
+  color: var(--ink-3);
+  font-size: 17px;
+  line-height: 1;
+  border-radius: 5px;
+}
+
+.doodle-replay:hover,
+.doodle-replay:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+@keyframes stage-pop-in {
+  from { opacity: 0; transform: translateY(10px); visibility: hidden; }
+  70% { opacity: 1; transform: translateY(-2px); visibility: visible; }
+  to { opacity: 1; transform: translateY(0); visibility: visible; }
+}
+
+@keyframes doodle-fade-in {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+
+@keyframes orange-pulse {
+  from { scale: 0.62; opacity: 0; }
+  24% { opacity: 0.72; }
+  to { scale: 1.8; opacity: 0; }
+}
+
+@keyframes orb-orbit {
+  from { offset-distance: var(--orb-phase); }
+  to { offset-distance: calc(100% + var(--orb-phase)); }
+}
+
+@media (width < 640px) {
+  .hero-doodle {
+    --sprite-height: 80px;
+    --orbit-width: clamp(50px, 18vw, 76px);
+    --orbit-height: 51px;
+    --orbit-size: 20px;
+    height: 124px;
+  }
+
+  .doodle-caption { font-size: clamp(10px, 3.4vw, 12px); line-height: 19px; }
+  .doodle-replay { right: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-entry, .doodle-arrow, .doodle-orbit, .doodle-orbit-position { animation: none; }
+  .doodle-pulse { display: none; }
+  .doodle-character, .doodle-orb, .doodle-caption { transition: none; }
+  .doodle-character[data-active='true'] { transform: none; }
+  .doodle-orb[data-active='true'] { scale: none; }
+}

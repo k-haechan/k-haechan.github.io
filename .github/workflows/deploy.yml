@@ -22,22 +22,16 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        if: ${{ hashFiles('package.json') != '' }}
         uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: npm
 
       - name: Build the Vite site
-        if: ${{ hashFiles('package.json') != '' }}
         run: |
           npm ci
+          npm run typecheck
           npm run build
-
-      - name: Package the current static site
-        if: ${{ hashFiles('package.json') == '' }}
-        run: |
-          mkdir -p dist
-          git archive HEAD -- .nojekyll '*.html' '*.css' '*.js' '*.pdf' images | tar -xf - -C dist
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

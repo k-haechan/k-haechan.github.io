@@ -160,14 +160,6 @@ section { position: relative; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
 .hero-showcase { padding: clamp(94px, 12vh, 110px) 0 22px; scroll-margin-top: 0; }
-.hero-showcase h1 {
-  margin: 0 20px clamp(26px, 4vh, 38px);
-  text-align: center;
-  font-size: clamp(2rem, 3.8vw, 3rem);
-  line-height: 1.25;
-  font-weight: 700;
-  letter-spacing: -.05em;
-}
 .gallery-wrap {
   --slide-width: min(66cqw, max(590px, calc((100svh - 420px) * 1.94)));
   --slide-ratio: 1.94;
