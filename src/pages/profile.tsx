@@ -51,16 +51,16 @@ function Profile() {
               </div>
               <div className="about-body reveal">
                 <p>
-                  현재 가장 깊이 몰두하고 있는 주제는 <strong>AI를 통한 생산성 극대화</strong>와 그 과정에서 발생하는
+                  현재 가장 깊이 몰두하고 있는 주제는 <strong>AI를 통한 생산성 극대화</strong>와 그 과정에서 발생하는{' '}
                   <strong>병목을 해결하는 일</strong>입니다. AI에게 막연하게 일을 맡기기보다,
-                  내가 의도한 대로 정확히 작동하게 만들기 위해
-                  <code>Intent · Context · ADR · Spec · Plan · Backlog · Guardrail</code>
+                  내가 의도한 대로 정확히 작동하게 만들기 위해{' '}
+                  <code>Intent · Context · ADR · Spec · Plan · Backlog · Guardrail</code>{' '}
                   패턴을 직접 적용하며 AI의 사고 흐름을 추적하고 제어합니다.
                 </p>
                 <p>
-                  이러한 패턴을 제대로 분리하고 설계하려면 결국 <strong>도메인에 대한 본질적인 이해</strong>와
+                  이러한 패턴을 제대로 분리하고 설계하려면 결국 <strong>도메인에 대한 본질적인 이해</strong>와{' '}
                   <strong>활용하는 기술에 대한 정확한 이해</strong>가 선행되어야 합니다.
-                  저는 AI 에이전트와 함께 도메인 모델과 기술의 원리를 깊이 탐구하는 동시에,
+                  저는 AI 에이전트와 함께 도메인 모델과 기술의 원리를 깊이 탐구하는 동시에,{' '}
                   <strong>Orca · Aside · Antigravity · Claude</strong> 등 새롭게 등장하는 AI 도구들을
                   직접 실험하며 개발을 넘어 삶 전반을 <strong>AX(AI Transformation)</strong>로 확장해 나가고 있습니다.
                 </p>
@@ -171,7 +171,7 @@ function Profile() {
                   <p className="cs-title">오픈소스 기여</p>
                   <span className="cs-oss-badge">aws-sdk-java-v2 #6127 · CLOSED</span>
                   <p className="cs-oss-text">
-                    <strong>CloudFront 서명 쿠키 정책 한계 제보</strong> — <code>CustomSignerRequest</code>가
+                    <strong>CloudFront 서명 쿠키 정책 한계 제보</strong> — <code>CustomSignerRequest</code>가{' '}
                     <code>resourceUrlPattern</code>을 지원하지 않는 문제를 발견해 공식 레포에 이슈 등록.
                   </p>
                 </a>
