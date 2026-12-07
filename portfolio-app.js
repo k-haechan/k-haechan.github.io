@@ -4,6 +4,7 @@
 
 /* ── Console Easter Egg ─────────────────────────── */
 (function consoleEgg() {
+  if (!document.body.classList.contains('profile-page')) return;
   console.log('%c김해찬 포트폴리오 v2', 'font-size:20px;font-weight:800;color:#0066FF;letter-spacing:-0.03em;');
   console.log('%c개발자시군요 👋  AI 생산성 · AX & 백엔드 아키텍처를 탐구합니다.', 'font-size:13px;color:#4E5968;');
   console.log('%c백틱(`) 키를 누르면 터미널 이스터에그를 열 수 있습니다.', 'font-size:12px;color:#8B95A1;');
@@ -75,406 +76,152 @@ PROJECTS.sort((a, b) => a.index.localeCompare(b.index));
   `).join('');
 })();
 
-/* ── Autoplay Infinite-Loop Hero Carousel ───────── */
+/* ── Featured projects ──────────────────────────── */
 (function initProjectCarousel() {
   const shell = document.getElementById('projectCarousel');
-  const viewport = document.getElementById('carouselViewport');
-  const track = document.getElementById('carouselTrack');
-  const barsEl = document.getElementById('carouselBars');
-  const counterEl = document.getElementById('carouselCounter');
-  const infoEl = document.getElementById('carouselInfo');
-  const indexStripEl = document.getElementById('carouselIndexStrip');
-  const prevBtn = document.getElementById('carouselPrev');
-  const nextBtn = document.getElementById('carouselNext');
-  const toggleBtn = document.getElementById('carouselToggle');
+  if (!shell || !PROJECTS.length) return;
 
-  if (!shell || !viewport || !track || PROJECTS.length === 0) return;
+  const slidesEl = document.getElementById('carouselSlides');
+  const stage = slidesEl.parentElement;
+  const dotsEl = document.getElementById('carouselDots');
+  const counter = document.getElementById('carouselCounter');
+  const toggle = document.getElementById('carouselToggle');
+  const previousButton = document.getElementById('carouselPrev');
+  const nextButton = document.getElementById('carouselNext');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const autoplayDelay = 4800;
+  const count = PROJECTS.length;
+  let active = 0;
+  let timer;
+  let paused = motion.matches;
+  let hovering = false;
+  let focused = false;
+  let explicitPlay = false;
+  let gesture = null;
+  let suppressClick = false;
 
-  const N = PROJECTS.length;
-  const CLONES = 2; // 좌우 각 2장 복제 → peeking 시에도 빈 공간 없는 완벽한 무한루프
-  const AUTOPLAY_MS = 4800;
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // [N-2, N-1, 0, 1, ..., N-1, 0, 1]
-  const extended = [
-    ...PROJECTS.slice(N - CLONES).map((p, i) => ({ project: p, realIdx: N - CLONES + i, clone: true })),
-    ...PROJECTS.map((p, i) => ({ project: p, realIdx: i, clone: false })),
-    ...PROJECTS.slice(0, CLONES).map((p, i) => ({ project: p, realIdx: i, clone: true })),
-  ];
-
-  track.innerHTML = extended.map((item, tIdx) => {
-    const p = item.project;
-    const href = `projects/${p.id}.html`;
-    return `
-      <div class="car-slide" data-track-idx="${tIdx}" data-real-idx="${item.realIdx}" data-id="${p.id}">
-        <a
-          class="car-thumb-link"
-          href="${href}"
-          id="${item.clone ? '' : `carouselThumb-${p.id}`}"
-          aria-label="${p.name} — ${p.sub} 상세 페이지로 이동"
-          draggable="false">
-          <div class="car-thumb-media">
-            <img src="${p.coverPath}" alt="${p.name} 프로젝트 썸네일" draggable="false" loading="eager">
-            <div class="car-thumb-scrim"></div>
-            <div class="car-thumb-top">
-              <span class="car-thumb-index">${p.index}</span>
-              ${p.badge ? `<span class="car-thumb-badge">${p.badge}</span>` : ''}
-            </div>
-            <div class="car-thumb-bottom">
-              <div class="car-thumb-meta">
-                <span class="car-thumb-name">${p.name}</span>
-                <span class="car-thumb-sub">${p.sub}</span>
-              </div>
-              <span class="car-thumb-cta">
-                상세 보기
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-              </span>
-            </div>
-          </div>
-        </a>
-      </div>
-    `;
-  }).join('');
-
-  // Progress bar segments
-  barsEl.innerHTML = PROJECTS.map((p, i) => `
-    <button
-      type="button"
-      class="car-bar${i === 0 ? ' active' : ''}"
-      id="carouselBar-${p.id}"
-      role="tab"
-      aria-selected="${i === 0 ? 'true' : 'false'}"
-      aria-label="${p.name} 보기"
-      data-real-idx="${i}">
-      <span class="car-bar-fill"></span>
-    </button>
-  `).join('');
-
-  // Quick-jump index strip (all 4 projects visible at a glance)
-  indexStripEl.innerHTML = PROJECTS.map((p, i) => `
-    <div class="car-idx-card${i === 0 ? ' active' : ''}" data-real-idx="${i}">
-      <button type="button" class="car-idx-select" id="carouselQuick-${p.id}" data-real-idx="${i}">
-        <span class="car-idx-num">${p.index}</span>
-        <span class="car-idx-text">
-          <strong>${p.name}</strong>
-          <span>${p.sub}</span>
-        </span>
-      </button>
-      <a class="car-idx-go" href="projects/${p.id}.html" aria-label="${p.name} 상세 페이지 열기" title="상세 페이지로 이동">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+  slidesEl.innerHTML = PROJECTS.map((p, i) => `
+    <article class="gallery-slide" data-project="${p.id}" aria-roledescription="슬라이드"
+      aria-label="${i + 1} / ${count} · ${p.name}" ${i ? 'inert aria-hidden="true"' : ''}>
+      <a class="gallery-card" href="projects/${p.id}.html" draggable="false" aria-labelledby="project-${p.id} headline-${p.id}">
+        <div class="gallery-frame">
+          <img src="${p.coverPath}" alt="${p.story.imageAlt}" draggable="false"${i ? '' : ' fetchpriority="high"'}>
+        </div>
+        <div class="gallery-caption">
+          <p class="gallery-credit"><strong id="project-${p.id}">${p.name}</strong><span>${p.story.role}</span></p>
+          <h2 id="headline-${p.id}">${p.story.headline}</h2>
+        </div>
       </a>
-    </div>
-  `).join('');
+    </article>`).join('');
 
-  const slides = [...track.querySelectorAll('.car-slide')];
-  const bars = [...barsEl.querySelectorAll('.car-bar')];
-  const idxCards = [...indexStripEl.querySelectorAll('.car-idx-card')];
+  dotsEl.innerHTML = PROJECTS.map(p => `
+    <button type="button" aria-label="${p.name} 보기"><span></span></button>`).join('');
+  const slides = [...slidesEl.children];
+  const dots = [...dotsEl.children];
 
-  let trackIdx = CLONES; // realIdx 0
-  let isPausedManual = prefersReduced;
-  let isHoverPaused = false;
-  let autoplayTimer = null;
-  let isDragging = false;
-  let dragStartX = 0;
-  let dragDeltaX = 0;
-  let baseOffset = 0;
-  let suppressNextClick = false;
-
-  function getRealIdx(tIdx) {
-    return ((tIdx - CLONES) % N + N) % N;
+  function schedule() {
+    clearTimeout(timer);
+    const interacting = (hovering || focused) && !explicitPlay;
+    const shouldPlay = count > 1 && !paused && !interacting && !document.hidden && !gesture;
+    counter.setAttribute('aria-live', shouldPlay ? 'off' : 'polite');
+    if (shouldPlay) {
+      timer = setTimeout(() => show(active + 1), autoplayDelay);
+    }
+    toggle.setAttribute('aria-label', paused ? '자동 재생 시작' : '자동 재생 일시정지');
+    toggle.dataset.paused = String(paused);
   }
 
-  function computeOffset(tIdx) {
-    const slide = slides[tIdx];
-    if (!slide) return 0;
-    const vpWidth = viewport.clientWidth;
-    const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-    return vpWidth / 2 - slideCenter;
+  function show(index) {
+    const moveFocus = slides[active].contains(document.activeElement);
+    active = (index + count) % count;
+    const previousIndex = (active - 1 + count) % count;
+    const nextIndex = (active + 1) % count;
+    slides.forEach((slide, i) => {
+      const selected = i === active;
+      const previous = count > 2 && i === previousIndex;
+      const next = count > 1 && i === nextIndex;
+      slide.dataset.position = selected ? 'current' : previous ? 'previous' : next ? 'next' : 'away';
+      slide.inert = !selected;
+      slide.setAttribute('aria-hidden', String(!selected));
+      dots[i].setAttribute('aria-current', String(selected));
+    });
+    previousButton.hidden = count < 3;
+    nextButton.hidden = count < 2;
+    previousButton.setAttribute('aria-label', '이전 프로젝트: ' + PROJECTS[previousIndex].name);
+    nextButton.setAttribute('aria-label', '다음 프로젝트: ' + PROJECTS[nextIndex].name);
+    counter.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(count).padStart(2, '0');
+    if (moveFocus && !explicitPlay) slides[active].querySelector('a').focus({ preventScroll: true });
+    schedule();
   }
 
-  function applyPosition(animate) {
-    if (!animate) {
-      track.classList.add('no-transition');
+  previousButton.addEventListener('click', () => show(active - 1));
+  nextButton.addEventListener('click', () => show(active + 1));
+  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    explicitPlay = !paused;
+    schedule();
+  });
+
+  shell.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(active + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  shell.addEventListener('pointerenter', event => {
+    hovering = event.pointerType === 'mouse';
+    explicitPlay = false;
+    schedule();
+  });
+  shell.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+  shell.addEventListener('focusin', () => { focused = true; explicitPlay = false; schedule(); });
+  shell.addEventListener('focusout', event => {
+    focused = shell.contains(event.relatedTarget);
+    schedule();
+  });
+
+  stage.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    gesture = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      preview: event.target.closest('.gallery-peek'),
+    };
+    suppressClick = false;
+    clearTimeout(timer);
+  });
+  window.addEventListener('pointerup', event => {
+    if (gesture?.id !== event.pointerId) return;
+    const dx = event.clientX - gesture.x;
+    const dy = event.clientY - gesture.y;
+    const preview = gesture.preview;
+    gesture = null;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+      suppressClick = true;
+      show(active + (dx < 0 ? 1 : -1));
+    } else if (event.pointerType === 'touch' && preview && Math.hypot(dx, dy) < 10) {
+      suppressClick = true;
+      show(active + (preview === previousButton ? -1 : 1));
     } else {
-      track.classList.remove('no-transition');
-    }
-    baseOffset = computeOffset(trackIdx);
-    track.style.transform = `translate3d(${baseOffset}px, 0, 0)`;
-    if (!animate) {
-      track.offsetHeight; // force reflow
-      track.classList.remove('no-transition');
-    }
-  }
-
-  function renderActiveInfo(realIdx) {
-    const p = PROJECTS[realIdx];
-    const href = `projects/${p.id}.html`;
-    const numStr = String(realIdx + 1).padStart(2, '0');
-    const totalStr = String(N).padStart(2, '0');
-    counterEl.textContent = `${numStr} / ${totalStr}`;
-
-    infoEl.innerHTML = `
-      <div class="car-info-main">
-        <div class="car-info-meta">
-          <span class="car-info-idx">${p.index}</span>
-          <span class="car-info-type">${p.type}</span>
-          <span class="car-info-period">${p.period}</span>
-        </div>
-        <h3 class="car-info-title">
-          <a href="${href}">${p.name}</a>
-        </h3>
-        <p class="car-info-sub">${p.sub}</p>
-        <p class="car-info-tagline">${p.tagline}</p>
-        <div class="car-info-foot">
-          <span class="car-info-stack">${p.stackMini}</span>
-          <a href="${href}" class="btn btn-fill car-info-btn" id="carouselDetailCta">
-            케이스 스터디 보기
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="car-info-metrics">
-        ${p.metrics.map(m => `
-          <div class="car-metric">
-            <div class="car-metric-val">${m.val}</div>
-            <div class="car-metric-lab">${m.lab}</div>
-          </div>
-        `).join('')}
-      </div>
-    `;
-  }
-
-  function syncUI(realIdx) {
-    slides.forEach((s, i) => {
-      const isActive = i === trackIdx;
-      const isNeighbor = Math.abs(i - trackIdx) === 1;
-      s.classList.toggle('is-active', isActive);
-      s.classList.toggle('is-neighbor', isNeighbor);
-      s.setAttribute('aria-hidden', String(!isActive));
-    });
-
-    bars.forEach((b, i) => {
-      const isActive = i === realIdx;
-      b.classList.remove('active', 'animating');
-      b.setAttribute('aria-selected', String(isActive));
-      if (isActive) {
-        b.classList.add('active');
-        // Restart CSS progress animation cleanly
-        void b.offsetWidth;
-        if (!isPausedManual && !isHoverPaused && !document.hidden) {
-          b.classList.add('animating');
-        }
-      }
-    });
-
-    idxCards.forEach((card, i) => {
-      card.classList.toggle('active', i === realIdx);
-    });
-
-    renderActiveInfo(realIdx);
-  }
-
-  function normalizeLoopIfNeeded() {
-    if (trackIdx >= CLONES + N) {
-      trackIdx -= N;
-      applyPosition(false);
-      syncActiveClassesOnly();
-    } else if (trackIdx < CLONES) {
-      trackIdx += N;
-      applyPosition(false);
-      syncActiveClassesOnly();
-    }
-  }
-
-  function syncActiveClassesOnly() {
-    slides.forEach((s, i) => {
-      const isActive = i === trackIdx;
-      const isNeighbor = Math.abs(i - trackIdx) === 1;
-      s.classList.toggle('is-active', isActive);
-      s.classList.toggle('is-neighbor', isNeighbor);
-      s.setAttribute('aria-hidden', String(!isActive));
-    });
-  }
-
-  function goToTrackIdx(nextTrackIdx, animate = true) {
-    const delta = nextTrackIdx - trackIdx;
-    if (trackIdx >= CLONES + N || trackIdx < CLONES) {
-      normalizeLoopIfNeeded();
-      nextTrackIdx = trackIdx + delta;
-    }
-    trackIdx = Math.max(0, Math.min(slides.length - 1, nextTrackIdx));
-    applyPosition(animate);
-    syncUI(getRealIdx(trackIdx));
-    restartAutoplay();
-  }
-
-  function nextSlide() {
-    if (trackIdx >= CLONES + N) normalizeLoopIfNeeded();
-    goToTrackIdx(trackIdx + 1, true);
-  }
-
-  function prevSlide() {
-    if (trackIdx < CLONES) normalizeLoopIfNeeded();
-    goToTrackIdx(trackIdx - 1, true);
-  }
-
-  function goToRealIdx(realIdx) {
-    if (trackIdx >= CLONES + N || trackIdx < CLONES) normalizeLoopIfNeeded();
-    goToTrackIdx(CLONES + realIdx, true);
-  }
-
-  function stopAutoplay() {
-    if (autoplayTimer) {
-      clearTimeout(autoplayTimer);
-      autoplayTimer = null;
-    }
-    bars.forEach(b => b.classList.remove('animating'));
-  }
-
-  function restartAutoplay() {
-    stopAutoplay();
-    const shouldRun = !isPausedManual && !isHoverPaused && !document.hidden;
-    shell.classList.toggle('is-paused', !shouldRun);
-    toggleBtn.classList.toggle('is-paused', isPausedManual);
-    toggleBtn.setAttribute('aria-pressed', String(isPausedManual));
-    toggleBtn.setAttribute('aria-label', isPausedManual ? '자동 재생 시작' : '자동 재생 일시정지');
-
-    if (!shouldRun) return;
-
-    const activeBar = bars[getRealIdx(trackIdx)];
-    if (activeBar) {
-      void activeBar.offsetWidth;
-      activeBar.classList.add('animating');
-    }
-    autoplayTimer = setTimeout(() => {
-      nextSlide();
-    }, AUTOPLAY_MS);
-  }
-
-  track.addEventListener('transitionend', e => {
-    if (e.target !== track || e.propertyName !== 'transform') return;
-    normalizeLoopIfNeeded();
-  });
-
-  // Slide click: peeking slide centers itself; active slide navigates to subpage
-  slides.forEach((slide, i) => {
-    const link = slide.querySelector('.car-thumb-link');
-    link.addEventListener('click', e => {
-      if (suppressNextClick) {
-        e.preventDefault();
-        suppressNextClick = false;
-        return;
-      }
-      if (i !== trackIdx) {
-        e.preventDefault();
-        goToTrackIdx(i, true);
-      }
-    });
-  });
-
-  // Buttons & indicators
-  prevBtn.addEventListener('click', prevSlide);
-  nextBtn.addEventListener('click', nextSlide);
-  toggleBtn.addEventListener('click', () => {
-    isPausedManual = !isPausedManual;
-    restartAutoplay();
-  });
-
-  bars.forEach(bar => {
-    bar.addEventListener('click', () => goToRealIdx(Number(bar.dataset.realIdx)));
-  });
-
-  indexStripEl.querySelectorAll('.car-idx-select').forEach(btn => {
-    btn.addEventListener('click', () => goToRealIdx(Number(btn.dataset.realIdx)));
-  });
-
-  // Hover & focus pause
-  shell.addEventListener('mouseenter', () => {
-    isHoverPaused = true;
-    restartAutoplay();
-  });
-  shell.addEventListener('mouseleave', () => {
-    isHoverPaused = false;
-    restartAutoplay();
-  });
-  shell.addEventListener('focusin', () => {
-    isHoverPaused = true;
-    restartAutoplay();
-  });
-  shell.addEventListener('focusout', e => {
-    if (!shell.contains(e.relatedTarget)) {
-      isHoverPaused = false;
-      restartAutoplay();
+      schedule();
     }
   });
-
-  // Keyboard navigation when carousel is focused
-  shell.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); nextSlide(); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  window.addEventListener('pointercancel', event => {
+    if (gesture?.id === event.pointerId) { gesture = null; schedule(); }
   });
-
-  // Pointer drag / touch swipe
-  viewport.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    normalizeLoopIfNeeded();
-    isDragging = true;
-    dragStartX = e.clientX;
-    dragDeltaX = 0;
-    suppressNextClick = false;
-    baseOffset = computeOffset(trackIdx);
-    track.classList.add('no-transition');
-    stopAutoplay();
-  });
-
-  window.addEventListener('pointermove', e => {
-    if (!isDragging) return;
-    dragDeltaX = e.clientX - dragStartX;
-    if (Math.abs(dragDeltaX) > 10) suppressNextClick = true;
-    track.style.transform = `translate3d(${baseOffset + dragDeltaX}px, 0, 0)`;
-  });
-
-  function endDrag() {
-    if (!isDragging) return;
-    isDragging = false;
-    track.classList.remove('no-transition');
-    const threshold = Math.min(90, viewport.clientWidth * 0.12);
-    if (dragDeltaX < -threshold) {
-      nextSlide();
-    } else if (dragDeltaX > threshold) {
-      prevSlide();
-    } else {
-      applyPosition(true);
-      restartAutoplay();
+  stage.addEventListener('click', event => {
+    if (suppressClick && event.detail) {
+      event.preventDefault();
+      event.stopPropagation();
     }
-    setTimeout(() => { suppressNextClick = false; }, 60);
-  }
-
-  window.addEventListener('pointerup', endDrag);
-  window.addEventListener('pointercancel', endDrag);
-
-  // Page visibility & resize sync
-  document.addEventListener('visibilitychange', () => {
-    restartAutoplay();
+    suppressClick = false;
+  }, { capture: true });
+  motion.addEventListener('change', event => {
+    if (event.matches) { paused = true; schedule(); }
   });
-
-  let resizeRaf = null;
-  window.addEventListener('resize', () => {
-    if (resizeRaf) cancelAnimationFrame(resizeRaf);
-    resizeRaf = requestAnimationFrame(() => {
-      normalizeLoopIfNeeded();
-      applyPosition(false);
-    });
-  });
-
-  // Initial layout (after font/layout settles)
-  shell.style.setProperty('--autoplay-ms', `${AUTOPLAY_MS}ms`);
-  requestAnimationFrame(() => {
-    applyPosition(false);
-    syncUI(0);
-    restartAutoplay();
-  });
-  window.addEventListener('load', () => applyPosition(false));
+  document.addEventListener('visibilitychange', schedule);
+  show(0);
 })();
 
 /* ── Reveal on scroll ──────────────────────────── */
@@ -506,36 +253,15 @@ PROJECTS.sort((a, b) => a.index.localeCompare(b.index));
   window.addEventListener('scroll', revealVisibleOrPassed, { passive: true });
 })();
 
-/* ── Nav scroll state + active link ────────────── */
-const nav = document.getElementById('nav');
-const sections = [...document.querySelectorAll('section[id]')];
-const navAnchors = [...document.querySelectorAll('.nav-links a:not(.nav-cta)')];
-
-function syncNavScroll() {
-  if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
-
-  let cur = 'home';
-  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
-  const activeKey = cur === 'home' ? 'projects' : cur;
-  navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + activeKey));
-}
-
-window.addEventListener('scroll', syncNavScroll, { passive: true });
-syncNavScroll();
-
-/* ── Mobile menu ───────────────────────────────── */
-const burger = document.getElementById('burger');
-const mobileMenu = document.getElementById('mobileMenu');
-
-if (burger && mobileMenu) {
-  function toggleMenu(force) {
-    const open = force !== undefined ? force : !burger.classList.contains('open');
-    burger.classList.toggle('open', open);
-    mobileMenu.classList.toggle('open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
+function redirectMovedSection() {
+  const section = window.location.hash.slice(1);
+  if (['about', 'skills', 'career', 'contact'].includes(section)) {
+    window.location.replace('profile.html#' + section);
   }
-  burger.addEventListener('click', () => toggleMenu());
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+}
+if (document.body.classList.contains('projects-page')) {
+  redirectMovedSection();
+  window.addEventListener('hashchange', redirectMovedSection);
 }
 
 /* ── Scroll progress bar ─────────────────────────── */
@@ -682,7 +408,8 @@ if (burger && mobileMenu) {
     } else if (cmd.startsWith('cd ')) {
       const id = cmd.slice(3).trim();
       const el = document.getElementById(id);
-      if (el) { closeTerm(); el.scrollIntoView({ behavior: 'smooth' }); }
+      if (id === 'projects') window.location.href = './#projects';
+      else if (el) { closeTerm(); el.scrollIntoView({ behavior: 'smooth' }); }
       else {
         print('err', `  섹션 '${id}'을 찾을 수 없습니다.`);
         print('dim', '  사용: cd about | skills | projects | career | contact');

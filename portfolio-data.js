@@ -71,7 +71,13 @@ const PROJECTS = [
   {
     id: 'hakku',
     index: '/ 01',
-    coverPath: 'images/hakku_thumbnail.png',
+    coverPath: 'images/hakku/02-product-detail.png',
+    story: {
+      role: '결제 서버 설계 · 구현',
+      headline: '같은 주문의 결제 요청이 두 번 와도, 기록은 하나.',
+      introduction: '결제사에 승인을 요청하기 전에 서버가 발급한 주문 번호로 결제 기록을 먼저 남겼습니다. 같은 주문 번호와 금액으로 요청이 다시 들어오면 기존 기록을 반환합니다. 금액이 다르면 요청을 거절해 한 주문에 서로 다른 결제 내역이 생기는 것을 막았습니다.',
+      imageAlt: '학꾸 상품 상세 화면. 캐릭터 배지 사진 옆에 색상 선택지와 결제하기 버튼이 있습니다.',
+    },
     badge: 'SSAFY 최우수상 · 서울 17반 1등',
     name: 'Hakku 학꾸',
     sub: '결제 서버 · 스토리지 보안 · AI 챗봇',
@@ -156,7 +162,13 @@ const PROJECTS = [
   {
     id: 'ssafy',
     index: '/ 02',
-    coverPath: 'images/ssafy_thumbnail.png',
+    coverPath: 'images/ssafy/service-quiz.png',
+    story: {
+      role: '스터디 플랫폼 백엔드 설계 · 운영',
+      headline: '강의 글 한 편을 복습 퀴즈로.',
+      introduction: '스터디원이 강의 글을 읽고 곧바로 이해도를 확인할 수 있도록, 게시글 본문에서 객관식 문항을 생성하는 기능을 만들었습니다. 문항과 선택지를 데이터베이스에 저장하고 제출한 답은 서버에서 채점해 각자의 시도 이력을 다시 볼 수 있게 했습니다.',
+      imageAlt: 'SSAFY Study Platform의 퀴즈 화면',
+    },
     badge: '실사용자 20명 · PR 리뷰 195건',
     name: 'SSAFY Study Platform',
     sub: 'AI 퀴즈 · SSE 알림 플랫폼 & 하이브리드 스터디 운영',
@@ -258,7 +270,14 @@ const PROJECTS = [
   {
     id: 'sns',
     index: '/ 03',
-    coverPath: 'images/sns_thumbnail.png',
+    coverPath: 'images/sns-preview.webp',
+    originalCoverPath: 'images/sns_thumbnail.png',
+    story: {
+      role: '개인 프로젝트 · 백엔드 및 인프라',
+      headline: '링크를 알아도 비공개 사진은 열 수 없게.',
+      introduction: '이미지 업로드와 조회에 서로 다른 권한을 적용했습니다. 업로드할 때는 짧게 유효한 S3 주소를 발급하고, 조회할 때는 CloudFront가 서명 쿠키를 확인합니다. 비공개 파일 주소만 전달받은 사람은 사진을 열 수 없습니다.',
+      imageAlt: 'SNS Service에서 사용한 AWS 인프라 구성도',
+    },
     badge: 'AWS SDK 오픈소스 기여 #6127',
     name: 'SNS Service',
     sub: '실시간 소셜 네트워킹 백엔드 · 통합 IaC',
@@ -325,6 +344,12 @@ const PROJECTS = [
     id: 'cotree',
     index: '/ 04',
     coverPath: 'images/cotree_thumbnail.png',
+    story: {
+      role: '리뷰 조회 병목 분석 · 쿼리 개선',
+      headline: '리뷰 목록을 열 때마다 다시 세던 쿼리를 없애다.',
+      introduction: '리뷰 목록이 느려 실행 계획을 살펴보니, 페이지를 넘길 때마다 리뷰 수를 다시 세고 있었습니다. 리뷰를 등록할 때 개수를 갱신하고 조회 조건과 정렬 순서에 맞춰 복합 인덱스를 만들었습니다. 필요한 열만 읽도록 바꾼 뒤 부하 시험에서 P95 응답 시간 500ms 목표를 충족했습니다.',
+      imageAlt: 'Cotree 팀의 개발자 교육 플랫폼 발표 표지',
+    },
     badge: '리뷰 조회 속도 2배+ 개선',
     name: 'Cotree',
     sub: '회원·인증 도메인 & 리뷰 조회 성능 최적화',
@@ -334,8 +359,8 @@ const PROJECTS = [
       '개발자 역량 강화 교육 플랫폼(프로그래머스 데브코스 최종 프로젝트). 회원·인증 도메인 전반을 책임지고, EXPLAIN 분석 기반 3단계 쿼리·인덱스 최적화(복합 인덱스 + 반정규화 COUNT 제거 + QueryDSL DTO 프로젝션)로 리뷰 조회 속도를 2배 이상 개선했습니다.',
     stackMini: 'Spring Boot 3.4 · JWT · OAuth2 · QueryDSL · MySQL · JMeter',
     metrics: [
-      { val: '2배+', lab: '리뷰 조회 응답 개선 (P95 500ms 충족)' },
-      { val: '783ms', lab: '개선 전 평균 응답 속도' },
+      { val: '783ms', lab: '개선 전 평균 응답 시간' },
+      { val: '500ms', lab: '개선 후 충족한 P95 응답 시간 목표' },
       { val: '0회', lab: 'JWT 인증 필터 매 요청 DB 조회' },
     ],
     links: [
@@ -352,11 +377,11 @@ const PROJECTS = [
     highlights: {
       title: '담당 영역 & 리뷰 조회 3단계 성능 개선 흐름',
       roles: [
-        { area: '리뷰 조회 성능 최적화', role: '병목 분석 · 인덱스/쿼리 개선', stack: 'MySQL · Flyway · QueryDSL · JMeter · Prometheus · Grafana', summary: '복합 인덱스 설계 + 반정규화 COUNT(*) 제거 + DTO 프로젝션 → 응답 속도 2배+ 개선(783ms → P95 500ms 충족)' },
+        { area: '리뷰 조회 성능 최적화', role: '병목 분석 · 인덱스/쿼리 개선', stack: 'MySQL · Flyway · QueryDSL · JMeter · Prometheus · Grafana', summary: '복합 인덱스 설계 + 반정규화 COUNT(*) 제거 + DTO 프로젝션 → 응답 속도 2배+ 개선. 개선 전 평균은 783ms, 개선 후 부하 시험에서는 P95 500ms 목표 충족' },
         { area: 'JWT 인증 · 보안', role: '설계 · 구현 · 리팩토링', stack: 'Spring Security · JJWT 0.12.6 · Redis', summary: 'HttpOnly 쿠키 기반 Stateless 인증 + 매 요청 DB 조회 제거(commit #263) + 로그아웃 Refresh Token Redis 블랙리스트' },
         { area: '소셜 로그인 · 이메일 인증', role: '설계 · 구현', stack: 'OAuth 2.0 (Kakao) · Spring Mail(@Async) · Redis', summary: '카카오 OAuth @EntityGraph Fetch Join 최적화 + @Async 비동기 메일 전송 + 이메일·SMS 이중 검증 회원가입' },
       ],
-      flowTitle: '개선 전 (평균 783ms · P95 초과) → 3단계 최적화 후 (2배+ 개선 · P95 500ms 충족)',
+      flowTitle: '리뷰 조회를 바꾼 세 가지 결정',
       flowSteps: [
         { label: '① 복합 인덱스', text: '(tech_education_type_id, item_id, created_at DESC)로 Full Scan + filesort 회피 (V3.1__create_review_index.sql)' },
         { label: '② COUNT(*) 제거', text: 'TechBook/TechTube 누적 반정규화 컬럼(totalRating, totalReviewCount) 재활용으로 페이지네이션 집계 쿼리 제거' },
@@ -367,7 +392,7 @@ const PROJECTS = [
       {
         tag: '성능 · DB',
         title: '테크북 리뷰 조회 783ms 지연 → 3단계 쿼리·인덱스 최적화 (응답 속도 2배+ 개선)',
-        problem: 'JMeter·Prometheus·Grafana 측정 결과 평균 응답 <strong>783ms</strong>로 P95 기준(500ms)을 초과. <code>EXPLAIN</code> 분석 결과 ① <code>techEducation_review</code>의 Full Scan + filesort 및 N+1, ② 페이지네이션마다 실행되는 별도 <code>SELECT COUNT(*)</code>, ③ 평점·리뷰 수만 필요한 시점의 전체 엔티티 로딩이 겹쳐 있었습니다.',
+        problem: 'JMeter·Prometheus·Grafana 측정 결과 개선 전 평균 응답 시간은 <strong>783ms</strong>였고, 부하 시험에서 P95 목표(500ms)를 충족하지 못했습니다. <code>EXPLAIN</code> 분석 결과 ① <code>techEducation_review</code>의 Full Scan + filesort 및 N+1, ② 페이지네이션마다 실행되는 별도 <code>SELECT COUNT(*)</code>, ③ 평점·리뷰 수만 필요한 시점의 전체 엔티티 로딩이 겹쳐 있었습니다.',
         solution:
           '① 쿼리 패턴(<code>WHERE type=? AND item=? ORDER BY created_at DESC</code>)에 1:1 매칭한 <strong>복합 인덱스</strong>를 적용하고, ② 리뷰 등록 시 누적되는 <code>totalRating / totalReviewCount</code> 반정규화 컬럼으로 <strong><code>COUNT(*)</code> 쿼리를 제거</strong>했으며, ③ <code>TechBookQueryRepository</code>·<code>TechTubeQueryRepository</code>에 <strong>QueryDSL <code>Projections.constructor</code></strong>를 적용해 3개 컬럼만 조회하도록 개선했습니다. 결과적으로 <strong>응답 속도를 2배 이상 개선</strong>해 P95 500ms 기준을 충족했습니다.',
         code: `<span class="c-comment">-- V3.1__create_review_index.sql (commit #263, 본인 작성)</span>

@@ -18,7 +18,7 @@
   // Top nav project switcher
   if (switcherEl) {
     switcherEl.innerHTML = PROJECTS.map(item => `
-      <a href="${item.id}.html" class="subnav-pill${item.id === p.id ? ' active' : ''}" id="subnav-${item.id}">
+      <a href="${item.id}.html" class="subnav-pill${item.id === p.id ? ' active' : ''}" id="subnav-${item.id}" ${item.id === p.id ? 'aria-current="page"' : ''}>
         <span class="subnav-num">${item.index.replace('/ ', '')}</span>
         <span>${item.name.split(' ')[0]}</span>
       </a>
@@ -36,6 +36,22 @@
     { id: 'sec-rationale', label: '기술 선택 근거' },
     { id: 'sec-stack', label: 'Tech Stack' },
   ];
+
+  const leadWithFlow = p.id === 'hakku' || p.id === 'cotree';
+
+  function renderFlow(h) {
+    if (!h?.flowSteps?.length) return '';
+    return `
+      <div class="case-flow">
+        <p class="case-subhead">${h.flowTitle}</p>
+        <div class="case-flow-steps">
+          ${h.flowSteps.map(step => `<div class="case-flow-step">
+            <span class="case-flow-label">${step.label}</span>
+            <p class="case-flow-text">${step.text}</p>
+          </div>`).join('')}
+        </div>
+      </div>`;
+  }
 
   function renderHighlights(h) {
     if (!h) return '';
@@ -72,19 +88,7 @@
           </div>
         ` : ''}
 
-        ${h.flowSteps ? `
-          <div class="case-flow">
-            <p class="case-subhead">${h.flowTitle}</p>
-            <div class="case-flow-steps">
-              ${h.flowSteps.map(st => `
-                <div class="case-flow-step">
-                  <span class="case-flow-label">${st.label}</span>
-                  <p class="case-flow-text">${st.text}</p>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        ` : ''}
+        ${leadWithFlow ? '' : renderFlow(h)}
 
         ${h.lectures ? `
           <div class="case-lectures">
@@ -171,40 +175,20 @@
     <!-- Hero Header -->
     <header class="case-hero">
       <div class="wrap">
-        <div class="case-breadcrumb reveal">
+        <div class="case-breadcrumb">
           <a href="../index.html#projects">← 전체 프로젝트</a>
           <span class="crumb-sep">/</span>
-          <span class="crumb-idx">${p.index}</span>
+          <span class="crumb-idx">${p.index.slice(2)}</span>
           <span class="crumb-type">${p.type}</span>
           <span class="crumb-period">${p.period}</span>
         </div>
 
-        ${p.badge ? `<p class="case-badge reveal">${p.badge}</p>` : ''}
-        <h1 class="case-title reveal">${p.name}</h1>
-        <p class="case-sub reveal">${p.sub}</p>
-        <p class="case-tagline reveal">${p.tagline}</p>
-
-        <div class="case-links reveal">
-          ${p.links.map((l, idx) => `
-            <a class="case-link${idx === 0 ? ' primary' : ''}" href="${l.url}" target="_blank" rel="noopener">
-              ${l.label}
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-            </a>
-          `).join('')}
+        <div class="case-identity">
+          <span class="case-project-name">${p.name}</span>
+          <span>${p.story.role}</span>
         </div>
-
-        <div class="case-cover-frame reveal">
-          <img src="../${p.coverPath}" alt="${p.name} 대표 화면" class="case-cover-img">
-        </div>
-
-        <div class="m-metrics case-metrics reveal">
-          ${p.metrics.map(m => `
-            <div class="m-metric">
-              <div class="mm-val">${m.val}</div>
-              <div class="mm-lab">${m.lab}</div>
-            </div>
-          `).join('')}
-        </div>
+        <h1 class="case-title">${p.story.headline}</h1>
+        <p class="case-intro">${p.story.introduction}</p>
       </div>
     </header>
 
@@ -217,12 +201,27 @@
 
     <!-- Body Content -->
     <div class="wrap case-content">
+      <section class="case-evidence" aria-label="대표 사례 자료">
+        ${leadWithFlow ? renderFlow(p.highlights) : `
+          <figure class="case-figure">
+            <a href="../${p.originalCoverPath || p.coverPath}" target="_blank" rel="noopener" aria-label="${p.story.imageAlt} 원본 열기">
+              <img src="../${p.coverPath}" alt="${p.story.imageAlt}">
+            </a>
+            <figcaption>${p.story.imageAlt} <a href="../${p.originalCoverPath || p.coverPath}" target="_blank" rel="noopener">원본 보기 ↗</a></figcaption>
+          </figure>`}
+      </section>
       <section class="case-block reveal" id="sec-overview">
         <div class="case-block-head">
           <span class="case-block-num">${overviewNum}</span>
           <h2 class="case-block-title">개요 · 목적</h2>
         </div>
         <p class="m-overview case-overview">${p.overview}</p>
+        <div class="case-links">
+          ${p.links.map(l => `<a class="case-link" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('')}
+        </div>
+        <div class="m-metrics case-metrics">
+          ${p.metrics.map(m => `<div class="m-metric"><div class="mm-val">${m.val}</div><div class="mm-lab">${m.lab}</div></div>`).join('')}
+        </div>
       </section>
 
       ${renderHighlights(p.highlights)}
@@ -294,7 +293,7 @@
     <div class="lightbox-backdrop" id="shotLightbox" aria-hidden="true">
       <div class="lightbox-inner">
         <button type="button" class="lightbox-close" id="lightboxClose" aria-label="이미지 닫기">✕</button>
-        <img id="lightboxImg" src="" alt="">
+        <img id="lightboxImg" alt="">
         <p id="lightboxCap" class="lightbox-cap"></p>
       </div>
     </div>
