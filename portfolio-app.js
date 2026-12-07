@@ -511,13 +511,17 @@ const nav = document.getElementById('nav');
 const sections = [...document.querySelectorAll('section[id]')];
 const navAnchors = [...document.querySelectorAll('.nav-links a:not(.nav-cta)')];
 
-window.addEventListener('scroll', () => {
+function syncNavScroll() {
   if (nav) nav.classList.toggle('scrolled', window.scrollY > 20);
 
-  let cur = '';
+  let cur = 'home';
   sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
-  navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
-}, { passive: true });
+  const activeKey = cur === 'home' ? 'projects' : cur;
+  navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + activeKey));
+}
+
+window.addEventListener('scroll', syncNavScroll, { passive: true });
+syncNavScroll();
 
 /* ── Mobile menu ───────────────────────────────── */
 const burger = document.getElementById('burger');
