@@ -13,17 +13,20 @@ function Profile() {
   return (
     <>
       <ScrollProgress />
-      <Header actionHref="/#projects" actionLabel="project" />
+      <Header actionHref="/#projects" actionLabel="프로젝트 목록" />
       <main className="profile-main" ref={main}>
         <header className="wrap profile-header">
           <div>
-            <p className="profile-role">Backend Developer</p>
+            <p className="profile-role">백엔드 개발자</p>
             <h1>김해찬</h1>
+            <p className="profile-lead">학꾸의 결제 서버를 설계했고, 20명이 사용하는 스터디 플랫폼의 백엔드를 운영했습니다.</p>
+            <p className="profile-focus">지금은 AI 에이전트가 작업을 주고받을 때 목표와 검증 기준을 어떻게 전달할지 실험하고 있습니다.</p>
+            <a className="nav-button" href="/이력서.pdf" target="_blank" rel="noopener">이력서 PDF 보기 <span aria-hidden="true">↗</span></a>
           </div>
-          <a className="nav-button" href="/이력서.pdf" target="_blank" rel="noopener">이력서 (PDF) <span aria-hidden="true">↗</span></a>
+          <img src="/images/profile.jpg" alt="김해찬 프로필 사진" className="about-photo-img" />
         </header>
         <nav className="wrap profile-jump" aria-label="프로필 목차">
-          <a href="#about">소개</a>
+          <a href="#about">현재 관심사</a>
           <a href="#skills">기술</a>
           <a href="#career">경력</a>
           <a href="#contact">연락처</a>
@@ -33,78 +36,13 @@ function Profile() {
           <div className="wrap">
             <div className="sec-head reveal">
               <span className="sec-num">/ 01</span>
-              <h2 className="sec-title">About &amp; Current Focus</h2>
+              <h2 className="sec-title">현재 관심사</h2>
               <span className="sec-line"></span>
             </div>
 
-            <div className="about-grid">
-              <div className="about-left reveal">
-                <div className="about-photo-box">
-                  <div className="photo-glow"></div>
-                  <img src="/images/profile.jpg" alt="김해찬 프로필 사진" className="about-photo-img" />
-                </div>
-                <blockquote className="about-quote">
-                  <span className="hl">AI 워크플로우의 병목</span>을 찾고,<br />
-                  <span className="hl">도메인과 패턴으로 구조화</span>하는<br />
-                  백엔드 개발자입니다.
-                </blockquote>
-              </div>
-              <div className="about-body reveal">
-                <p>
-                  현재 가장 깊이 몰두하고 있는 주제는 <strong>AI를 통한 생산성 극대화</strong>와 그 과정에서 발생하는{' '}
-                  <strong>병목을 해결하는 일</strong>입니다. AI에게 막연하게 일을 맡기기보다,
-                  내가 의도한 대로 정확히 작동하게 만들기 위해{' '}
-                  <code>Intent · Context · ADR · Spec · Plan · Backlog · Guardrail</code>{' '}
-                  패턴을 직접 적용하며 AI의 사고 흐름을 추적하고 제어합니다.
-                </p>
-                <p>
-                  이러한 패턴을 제대로 분리하고 설계하려면 결국 <strong>도메인에 대한 본질적인 이해</strong>와{' '}
-                  <strong>활용하는 기술에 대한 정확한 이해</strong>가 선행되어야 합니다.
-                  저는 AI 에이전트와 함께 도메인 모델과 기술의 원리를 깊이 탐구하는 동시에,{' '}
-                  <strong>Orca · Aside · Antigravity · Claude</strong> 등 새롭게 등장하는 AI 도구들을
-                  직접 실험하며 개발을 넘어 삶 전반을 <strong>AX(AI Transformation)</strong>로 확장해 나가고 있습니다.
-                </p>
-                <p>
-                  정보보안암호수학 전공을 바탕으로 결제 신뢰성·인증·서명 등 <strong>보안을 우선 고려한 백엔드 설계</strong>를 강점으로 삼으며,
-                  SSE·STOMP·Kafka·Terraform IaC·Blue/Green 무중단 배포까지 기획부터 운영 전 주기를 직접 책임집니다.
-                </p>
-                <dl className="about-facts">
-                  <div className="about-fact"><dt>Name</dt><dd>김해찬 (Kim Haechan)</dd></div>
-                  <div className="about-fact"><dt>Role</dt><dd>Backend Developer</dd></div>
-                  <div className="about-fact"><dt>Current Focus</dt><dd>AI 생산성 극대화 · AX &amp; 병목 해결</dd></div>
-                  <div className="about-fact"><dt>Major</dt><dd>국민대 정보보안암호수학과</dd></div>
-                </dl>
-              </div>
-            </div>
-
             <div className="ax-panel reveal" id="axPanel">
-              <div className="ax-panel-head">
-                <div>
-                  <p className="ax-eyebrow">CURRENT FOCUS · AGENT WORKFLOW PATTERNS</p>
-                  <h3 className="ax-title">의도대로 작동하는 AI를 설계하는 7단계 패턴</h3>
-                </div>
-                <p className="ax-sub">각 단계를 클릭해 AI의 사고를 구조화하고 병목을 제거하는 방식을 확인해 보세요.</p>
-              </div>
-
+              <h3 className="ax-title">AI 에이전트에게 작업을 맡기는 7단계</h3>
               <AxPatternTabs />
-
-              <div className="ax-pillars">
-                <div className="ax-pillar">
-                  <span className="ax-pillar-num">01</span>
-                  <h4>병목 해결 중심의 생산성 극대화</h4>
-                  <p>단순 코드 생성 속도가 아니라, 의사결정·맥락 전달·검증 구간에서 생기는 병목을 구조적으로 제거해 전체 처리량을 끌어올립니다.</p>
-                </div>
-                <div className="ax-pillar">
-                  <span className="ax-pillar-num">02</span>
-                  <h4>도메인 · 기술 이해의 심화</h4>
-                  <p>Intent부터 Guardrail까지 책임 단위를 정확히 나누기 위해 AI 에이전트를 학습 파트너로 삼아 도메인 경계와 기술 원리를 깊이 파고듭니다.</p>
-                </div>
-                <div className="ax-pillar">
-                  <span className="ax-pillar-num">03</span>
-                  <h4>Orca · Aside 등 최신 도구로 삶의 AX</h4>
-                  <p>Claude·Antigravity·Gemini·NotebookLM부터 Orca·Aside 같은 신생 AI 도구까지 빠르게 검증하고 일상과 개발 루틴에 내재화하고 있습니다.</p>
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -144,7 +82,8 @@ function Profile() {
                   <p className="tl-period">2024.11 — 2025.04</p>
                   <h3 className="tl-title">프로그래머스 데브코스 — 클라우드 백엔드</h3>
                   <ul className="tl-bullets">
-                    <li>Spring · MySQL · <strong>Terraform 기반 AWS IaC</strong> · GitHub Actions CI/CD 협업 (→ Cotree 리뷰 조회 성능 2배+ 개선)</li>
+                    <li>Spring 백엔드 개발, <strong>Terraform 기반 AWS 인프라 구성</strong>, GitHub Actions CI/CD 구축</li>
+                    <li>Cotree 리뷰 조회 부하 시험에서 P95 500ms 목표 충족</li>
                     <li><strong>Effective Java 스터디</strong>: 자바 핵심 이론 · 베스트 프랙티스 학습, 코드 리뷰를 통한 심화 역량 내재화</li>
                   </ul>
                 </div>

@@ -21,10 +21,11 @@ function Home() {
     <>
       <Header />
       <main id="home">
-        <section className="hero-showcase" id="projects" aria-labelledby="portfolioTitle">
+        <section className="hero-showcase" aria-labelledby="portfolioTitle">
+          <h1 id="portfolioTitle">결제와 인증을 설계하는 백엔드 개발자 김해찬입니다.</h1>
           <HeroDoodle />
-          <ProjectCarousel />
         </section>
+        <ProjectCarousel />
       </main>
     </>
   );

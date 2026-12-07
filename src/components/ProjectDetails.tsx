@@ -20,7 +20,7 @@ export function CaseSection({ id, number, title, children }: CaseSectionProps) {
   );
 }
 
-export function ProjectFlow({ flowTitle, flowSteps }: Pick<ProjectHighlights, 'flowTitle' | 'flowSteps'>) {
+function ProjectFlow({ flowTitle, flowSteps }: Pick<ProjectHighlights, 'flowTitle' | 'flowSteps'>) {
   if (!flowSteps?.length) return null;
 
   return (
@@ -38,7 +38,7 @@ export function ProjectFlow({ flowTitle, flowSteps }: Pick<ProjectHighlights, 'f
   );
 }
 
-export function ProjectHighlightContent({ highlights, showFlow }: { highlights: ProjectHighlights; showFlow: boolean }) {
+export function ProjectHighlightContent({ highlights }: { highlights: ProjectHighlights }) {
   return (
     <>
       {highlights.statsStrip && (
@@ -65,7 +65,7 @@ export function ProjectHighlightContent({ highlights, showFlow }: { highlights: 
           ))}
         </div>
       )}
-      {showFlow && <ProjectFlow flowTitle={highlights.flowTitle} flowSteps={highlights.flowSteps} />}
+      <ProjectFlow flowTitle={highlights.flowTitle} flowSteps={highlights.flowSteps} />
       {highlights.lectures && (
         <div className="case-lectures">
           <p className="case-subhead">직접 제작 · 업로드한 YouTube 온라인 강의 (5편)</p>
@@ -184,6 +184,7 @@ export function ProjectContents({ items, root }: { items: ContentsItem[]; root: 
       setActive(current);
     }
 
+    update();
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
   }, [items, root]);

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Footer, Header, ScrollProgress } from '../components/layout/SiteLayout';
-import { CaseSection, ProjectContents, ProjectFlow, ProjectHighlightContent, ProjectMedia, ScreenshotLightbox } from '../components/ProjectDetails';
+import { CaseSection, ProjectContents, ProjectHighlightContent, ProjectMedia, ScreenshotLightbox } from '../components/ProjectDetails';
 import { type GalleryImage, PROJECTS } from '../data/projectDetails';
 import { usePageSections } from '../hooks/usePageSections';
 import '../portfolio.css';
@@ -12,22 +12,20 @@ function ProjectPage({ projectId }: { projectId?: string }) {
   const previous = PROJECTS[(current - 1 + PROJECTS.length) % PROJECTS.length];
   const next = PROJECTS[(current + 1) % PROJECTS.length];
   const { story, highlights, video, gallery } = project;
-  const leadWithFlow = project.id === 'hakku' || project.id === 'cotree';
-  const hasMedia = Boolean(video || gallery?.length);
-  const contentNumber = 2 + Number(Boolean(highlights)) + Number(hasMedia);
+  const mediaTitle = video ? '발표 영상' : gallery?.length ? '서비스 화면' : '구성도';
   const originalCover = project.originalCoverPath ?? project.coverPath;
   const main = useRef<HTMLElement>(null);
   const [shot, setShot] = useState<{ image: GalleryImage | null; open: boolean }>({ image: null, open: false });
   usePageSections(main);
 
   const contents = useMemo(() => [
-    { id: 'sec-overview', label: '개요 · 목적' },
-    ...(highlights ? [{ id: 'sec-highlights', label: '아키텍처 · 하이라이트' }] : []),
-    ...(hasMedia ? [{ id: 'sec-media', label: video ? '발표 영상' : '서비스 화면' }] : []),
     { id: 'sec-problems', label: '문제 해결' },
-    { id: 'sec-rationale', label: '기술 선택 근거' },
-    { id: 'sec-stack', label: 'Tech Stack' },
-  ], [highlights, hasMedia, video]);
+    { id: 'sec-rationale', label: '설계 근거' },
+    { id: 'sec-media', label: mediaTitle },
+    { id: 'sec-overview', label: '개요' },
+    ...(highlights ? [{ id: 'sec-highlights', label: '담당 영역' }] : []),
+    { id: 'sec-stack', label: '기술 스택' },
+  ], [highlights, mediaTitle]);
 
   return (
     <>
@@ -59,50 +57,24 @@ function ProjectPage({ projectId }: { projectId?: string }) {
             </div>
             <h1 className="case-title">{story.headline}</h1>
             <p className="case-intro">{story.introduction}</p>
+            {project.id === 'hakku' && (
+              <dl className="case-outcomes">
+                <div><dt>같은 주문 · 같은 금액</dt><dd>기존 결제 기록 반환</dd></div>
+                <div><dt>같은 주문 · 다른 금액</dt><dd>요청 거절 (409)</dd></div>
+              </dl>
+            )}
+            <div className="case-links">
+              {project.links.slice(0, 2).map(({ url, label }) => url.startsWith('#')
+                ? <a key={url} className="case-link" href={url}>{label} ↓</a>
+                : <a key={url} className="case-link" href={url} target="_blank" rel="noopener">{label} ↗</a>)}
+            </div>
           </div>
         </header>
 
         <ProjectContents items={contents} root={main} />
 
         <div className="wrap case-content">
-          <section className="case-evidence" aria-label="대표 사례 자료">
-            {leadWithFlow ? <ProjectFlow flowTitle={highlights?.flowTitle} flowSteps={highlights?.flowSteps} /> : (
-              <figure className="case-figure">
-                <a href={originalCover} target="_blank" rel="noopener" aria-label={`${story.imageAlt} 원본 열기`}>
-                  <img src={project.coverPath} alt={story.imageAlt} />
-                </a>
-                <figcaption>{story.imageAlt} <a href={originalCover} target="_blank" rel="noopener">원본 보기 ↗</a></figcaption>
-              </figure>
-            )}
-          </section>
-          {/* Rich text comes from the repository's project data. */}
-          <CaseSection id="sec-overview" number={1} title="개요 · 목적">
-            <p className="m-overview case-overview" dangerouslySetInnerHTML={{ __html: project.overview }} />
-            <div className="case-links">
-              {project.links.map((link) => <a className="case-link" key={link.url} href={link.url} target="_blank" rel="noopener">{link.label} ↗</a>)}
-            </div>
-            <div className="m-metrics case-metrics">
-              {project.metrics.map((metric) => (
-                <div className="m-metric" key={metric.lab}>
-                  <div className="mm-val">{metric.val}</div>
-                  <div className="mm-lab">{metric.lab}</div>
-                </div>
-              ))}
-            </div>
-          </CaseSection>
-
-          {highlights && (
-            <CaseSection id="sec-highlights" number={2} title={highlights.title}>
-              <ProjectHighlightContent highlights={highlights} showFlow={!leadWithFlow} />
-            </CaseSection>
-          )}
-          {hasMedia && (
-            <CaseSection id="sec-media" number={highlights ? 3 : 2} title={video ? '발표 영상' : '서비스 화면 · 운영 기록'}>
-              <ProjectMedia project={project} onOpen={(image) => setShot({ image, open: true })} />
-            </CaseSection>
-          )}
-
-          <CaseSection id="sec-problems" number={contentNumber} title="직면한 문제와 해결">
+          <CaseSection id="sec-problems" number={1} title="직면한 문제와 해결">
             {project.problems.map((problem) => (
               <div className="m-problem" key={problem.title}>
                 <span className="m-problem-tag">{problem.tag}</span>
@@ -120,7 +92,7 @@ function ProjectPage({ projectId }: { projectId?: string }) {
             ))}
           </CaseSection>
 
-          <CaseSection id="sec-rationale" number={contentNumber + 1} title="기술 선택 근거">
+          <CaseSection id="sec-rationale" number={2} title="기술 선택 근거">
             <div className="m-rationale">
               {project.rationale.map((reason) => (
                 <div className="m-rat-item" key={reason.tech}>
@@ -131,12 +103,55 @@ function ProjectPage({ projectId }: { projectId?: string }) {
             </div>
           </CaseSection>
 
-          <CaseSection id="sec-stack" number={contentNumber + 2} title="Tech Stack">
+          <CaseSection id="sec-media" number={3} title={mediaTitle}>
+            {video || gallery?.length ? (
+              <ProjectMedia project={project} onOpen={(image) => setShot({ image, open: true })} />
+            ) : (
+              <figure className="case-figure">
+                <a href={originalCover} target="_blank" rel="noopener" aria-label={story.imageAlt + ' 원본 열기'}>
+                  <img src={project.coverPath} alt={story.imageAlt} />
+                </a>
+                <figcaption>{story.imageAlt} <a href={originalCover} target="_blank" rel="noopener">원본 보기 ↗</a></figcaption>
+              </figure>
+            )}
+          </CaseSection>
+
+          <CaseSection id="sec-overview" number={4} title="개요 · 목적">
+            <p className="m-overview case-overview" dangerouslySetInnerHTML={{ __html: project.overview }} />
+            <div className="m-metrics case-metrics">
+              {project.metrics.map((metric) => (
+                <div className="m-metric" key={metric.lab}>
+                  <div className="mm-val">{metric.url
+                    ? <a href={metric.url} target="_blank" rel="noopener" aria-label={metric.lab}>{metric.val} ↗</a>
+                    : metric.val}</div>
+                  <div className="mm-lab">{metric.lab}</div>
+                </div>
+              ))}
+            </div>
+            {project.links.length > 2 && (
+              <div className="case-links">
+                {project.links.slice(2).map(({ url, label }) => (
+                  <a key={url} className="case-link" href={url} target="_blank" rel="noopener">{label} ↗</a>
+                ))}
+              </div>
+            )}
+          </CaseSection>
+
+          {highlights && (
+            <CaseSection id="sec-highlights" number={5} title={highlights.title}>
+              <ProjectHighlightContent highlights={highlights} />
+            </CaseSection>
+          )}
+          <CaseSection id="sec-stack" number={contents.length} title="기술 스택">
             <div className="m-stack">
               {project.stack.map((stack) => <span key={stack} className="m-stack-chip">{stack}</span>)}
             </div>
           </CaseSection>
 
+          <div className="case-links case-contact">
+            <a className="nav-button" href="mailto:gibbm1127@naver.com">이메일로 연락하기</a>
+            <a className="case-link" href="/이력서.pdf" target="_blank" rel="noopener">이력서 PDF 보기 ↗</a>
+          </div>
           <nav className="case-pager reveal" aria-label="이전 · 다음 프로젝트">
             <a href={`${previous.id}.html`} className="case-pager-card prev" id="pagerPrev">
               <span className="pager-dir">← 이전 프로젝트 · {previous.index}</span>

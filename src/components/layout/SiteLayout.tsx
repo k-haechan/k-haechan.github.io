@@ -10,7 +10,7 @@ interface HeaderProps {
 export function Header({
   brandHref = '/',
   actionHref = '/profile.html',
-  actionLabel = 'profile',
+  actionLabel = '프로필·이력서',
   projectNavigation,
 }: HeaderProps) {
   const isProject = Boolean(projectNavigation);

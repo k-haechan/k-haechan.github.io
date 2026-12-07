@@ -10,7 +10,7 @@
 }
 
 .hero-doodle {
-  --ground-offset: 22px;
+  --ground-offset: 44px;
   --sprite-height: 122px;
   --sprite-width: calc(var(--sprite-height) * 80 / 206);
   --interest-size: 18px;
@@ -18,7 +18,7 @@
   position: relative;
   width: 100%;
   max-width: 600px;
-  height: 152px;
+  height: 174px;
   margin-inline: auto;
 }
 
@@ -198,8 +198,8 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  min-width: 30px;
-  height: 22px;
+  width: 44px;
+  height: 44px;
   color: var(--ink-3);
   font-size: 17px;
   line-height: 1;
@@ -243,7 +243,7 @@
     --sprite-height: 96px;
     --interest-size: 14px;
     --interest-gap: 7px;
-    height: 124px;
+    height: 146px;
   }
 
   .doodle-speech { --speech-width: min(300px, calc(100% - 2 * var(--speech-inset))); }

@@ -20,7 +20,7 @@ export function ProjectCarousel() {
   const gesture = useRef<Gesture | null>(null);
   const suppressClick = useRef(false);
   const [selection, setSelection] = useState({ index: 0, moveFocus: false });
-  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [paused, setPaused] = useState(true);
   const [hovering, setHovering] = useState(false);
   const [focused, setFocused] = useState(false);
   const [explicitPlay, setExplicitPlay] = useState(false);
@@ -113,7 +113,7 @@ export function ProjectCarousel() {
   return (
     <div
       className="gallery-wrap"
-      id="projectCarousel"
+      id="projects"
       ref={shell}
       role="region"
       aria-roledescription="캐러셀"
@@ -121,7 +121,11 @@ export function ProjectCarousel() {
       onKeyDown={(event) => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
-        show(event.key === 'ArrowRight' ? next : previous);
+        const index = event.key === 'ArrowRight' ? next : previous;
+        if (event.target instanceof Element && event.target.closest('.gallery-selectors')) {
+          shell.current?.querySelectorAll<HTMLButtonElement>('.gallery-selectors button')[index]?.focus();
+        }
+        show(index);
       }}
       onPointerEnter={(event) => {
         setHovering(event.pointerType === 'mouse');
@@ -134,6 +138,20 @@ export function ProjectCarousel() {
       }}
       onBlur={(event) => setFocused(event.currentTarget.contains(event.relatedTarget))}
     >
+      <div className="gallery-tools" role="group" aria-label="프로젝트 탐색">
+        <div className="gallery-selectors">
+          {PROJECT_SUMMARIES.map((project, index) => (
+            <button type="button" key={project.id} aria-controls="carouselSlides"
+              aria-current={index === active} onClick={() => show(index)}>{project.selectorLabel}</button>
+          ))}
+        </div>
+        <button type="button" id="carouselToggle" data-paused={paused} aria-label={paused ? '자동 재생 시작' : '자동 재생 일시정지'}
+          onClick={() => { setPaused(!paused); setExplicitPlay(paused); }}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="pause-icon"><path d="M9 5v14m6-14v14" /></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="play-icon"><path d="m8 5 10 7-10 7z" /></svg>
+        </button>
+      </div>
+      <p className="sr-only" aria-live={playing ? 'off' : 'polite'}>{PROJECT_SUMMARIES[active].selectorLabel}</p>
       <div className="gallery-stage" onPointerDown={startGesture} onClickCapture={(event) => {
         if (suppressClick.current && event.detail) {
           event.preventDefault();
@@ -151,13 +169,14 @@ export function ProjectCarousel() {
                 inert={!current} aria-hidden={!current}>
                 <a className="gallery-card" href={`/projects/${project.id}.html`} draggable={false}
                   aria-labelledby={`project-${project.id} headline-${project.id}`}>
-                  <div className="gallery-frame">
-                    <img src={project.coverPath} alt={project.story.imageAlt} draggable={false}
-                      fetchPriority={index === 0 ? 'high' : undefined} />
-                  </div>
                   <div className="gallery-caption">
                     <p className="gallery-credit"><strong id={`project-${project.id}`}>{project.name}</strong><span>{project.story.role}</span></p>
                     <h2 id={`headline-${project.id}`}>{project.story.headline}</h2>
+                    <span className="gallery-detail-link">해결 과정 보기 <span aria-hidden="true">→</span></span>
+                  </div>
+                  <div className="gallery-frame">
+                    <img src={project.coverPath} alt={project.story.imageAlt} draggable={false}
+                      fetchPriority={index === 0 ? 'high' : undefined} />
                   </div>
                 </a>
               </article>
@@ -168,22 +187,6 @@ export function ProjectCarousel() {
           hidden={count < 3} aria-label={`이전 프로젝트: ${PROJECT_SUMMARIES[previous].name}`} onClick={() => show(previous)} />
         <button type="button" className="gallery-peek gallery-peek-next" id="carouselNext"
           hidden={count < 2} aria-label={`다음 프로젝트: ${PROJECT_SUMMARIES[next].name}`} onClick={() => show(next)} />
-      </div>
-      <div className="gallery-tools" role="group" aria-label="프로젝트 탐색">
-        <div className="gallery-dots" id="carouselDots">
-          {PROJECT_SUMMARIES.map((project, index) => (
-            <button type="button" key={project.id} aria-label={`${project.name} 보기`}
-              aria-current={index === active} onClick={() => show(index)}><span /></button>
-          ))}
-        </div>
-        <span className="gallery-counter" id="carouselCounter" aria-live={playing ? 'off' : 'polite'}>
-          {String(active + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
-        </span>
-        <button type="button" id="carouselToggle" data-paused={paused} aria-label={paused ? '자동 재생 시작' : '자동 재생 일시정지'}
-          onClick={() => { setPaused(!paused); setExplicitPlay(paused); }}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="pause-icon"><path d="M9 5v14m6-14v14" /></svg>
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="play-icon"><path d="m8 5 10 7-10 7z" /></svg>
-        </button>
       </div>
     </div>
   );

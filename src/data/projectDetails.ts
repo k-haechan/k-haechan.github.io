@@ -3,6 +3,7 @@ import { type ProjectId, type ProjectSummary, PROJECT_SUMMARIES } from './projec
 interface Metric {
   val: string;
   lab: string;
+  url?: string;
 }
 
 export interface GalleryImage {
@@ -52,8 +53,8 @@ const projectDetails: Record<ProjectId, ProjectDetail> = {
       { val: '22+', lab: '결제 도메인 TDD 테스트' },
     ],
     links: [
-      { label: 'Live', url: 'https://hakku.rearleg.com/' },
-      { label: 'GitHub (담당 파트)', url: 'https://github.com/k-haechan/hakku' },
+      { label: '결제 서버 코드 보기', url: 'https://github.com/k-haechan/hakku/tree/main/payment-server' },
+      { label: '서비스 화면 보기', url: '#sec-media' },
       { label: '원본 팀 저장소', url: 'https://github.com/hakku-ssafy/hakku' },
     ],
     overview:
@@ -126,18 +127,16 @@ const projectDetails: Record<ProjectId, ProjectDetail> = {
       'SSAFY 스터디원 20명이 실사용하는 학습 플랫폼 백엔드와 3단계 하이브리드 스터디 운영(YouTube 직접 강의 5편 · Issue 과제 103건 · PR 코드리뷰 195건). Groq Llama 3.3-70B AI 퀴즈, SSE 실시간 알림, Blue/Green 무중단 배포까지 직접 구축·운영했습니다.',
     stackMini: 'Spring Boot 4.0 · Groq · SSE · Blue/Green · AWS SSM',
     metrics: [
-      { val: '20명', lab: '실사용 스터디원 (레포 21개)' },
-      { val: '195건', lab: 'PR 코드리뷰 (인라인 181건)' },
-      { val: '103건', lab: 'Day 1~5 Issue 과제 발행' },
+      { val: '20명', lab: '플랫폼 사용자' },
     ],
     links: [
-      { label: 'Live', url: 'https://www.ssafy-study.site/' },
-      { label: 'GitHub (Backend)', url: 'https://github.com/k-haechan/study_backend' },
+      { label: '백엔드 코드 보기', url: 'https://github.com/k-haechan/study_backend' },
+      { label: '서비스 화면 보기', url: '#sec-media' },
       { label: 'YouTube 강의 채널', url: 'https://www.youtube.com/@%EC%84%9C%EC%9A%B8_17%EB%B0%98_%EA%B9%80%ED%95%B4%EC%B0%AC' },
       { label: 'Study Org', url: 'https://github.com/SSAFY-SPRING-STUDY' },
     ],
     overview:
-      'SSAFY Spring 백엔드 스터디원 <strong>20명이 실제로 사용하는 학습 플랫폼</strong>의 백엔드를 단독 설계·구현·운영했습니다. 단순 콘텐츠 게시판에 그치지 않고 <strong>Groq(Llama 3.3-70B) 기반 AI 퀴즈 자동 생성·채점</strong>, <strong>Spring 이벤트 기반 SSE 실시간 알림</strong>, <strong>GitHub Actions + AWS SSM + Nginx Blue/Green 무중단 배포</strong>까지 프로덕션 수준으로 구축했습니다.<br><br>플랫폼 개발과 병행해 <strong>① YouTube 직접 촬영 온라인 강의(5편) + 교안·AI 퀴즈 → ② 표준 Issue 과제(103건) &amp; PR 인라인 코드리뷰(195건 / 인라인 181건) → ③ 오프라인 실습·Q&amp;A</strong>로 이어지는 3단계 하이브리드 스터디 운영 모델을 리딩했습니다.',
+      'SSAFY Spring 백엔드 스터디원 <strong>20명이 실제로 사용하는 학습 플랫폼</strong>의 백엔드를 단독 설계·구현·운영했습니다. 단순 콘텐츠 게시판에 그치지 않고 <strong>Groq(Llama 3.3-70B) 기반 AI 퀴즈 자동 생성·채점</strong>, <strong>Spring 이벤트 기반 SSE 실시간 알림</strong>, <strong>GitHub Actions + AWS SSM + Nginx Blue/Green 무중단 배포</strong>까지 프로덕션 수준으로 구축했습니다.<br><br>플랫폼 개발과 병행해 <strong>① 직접 촬영한 강의와 복습 퀴즈 → ② GitHub 과제와 PR 코드 리뷰 → ③ 오프라인 실습·Q&amp;A</strong>로 이어지는 3단계 하이브리드 스터디 운영 모델을 리딩했습니다.',
     highlights: {
       title: '3단계 하이브리드 스터디 운영 & 무중단 배포 아키텍처',
       statsStrip: [
@@ -223,17 +222,15 @@ const projectDetails: Record<ProjectId, ProjectDetail> = {
       '기획·개발·인프라·배포까지 혼자 책임진 SNS 서비스. 다중 DB(MySQL·MongoDB·Redis), 실시간 채팅(STOMP)·알림(SSE), CloudFront 서명 쿠키 보안 미디어 처리와 AWS SDK 오픈소스 기여(#6127), Terraform AWS+GitHub 통합 IaC까지 담았습니다.',
     stackMini: 'Spring Boot · MySQL · MongoDB · Redis · Terraform · AWS',
     metrics: [
-      { val: '193', lab: 'Commits (PR #75까지 규율 개발)' },
-      { val: '#6127', lab: 'aws-sdk-java-v2 오픈소스 기여' },
+      { val: '#6127', lab: 'AWS SDK에 CloudFront 서명 쿠키 정책 제약 제보', url: 'https://github.com/aws/aws-sdk-java-v2/issues/6127' },
       { val: '5min', lab: 'Presigned URL 만료 · webp 고정' },
     ],
     links: [
-      { label: 'GitHub (Server)', url: 'https://github.com/k-haechan/sns1-server' },
+      { label: 'SNS 서버 코드 보기', url: 'https://github.com/k-haechan/sns1-server' },
       { label: 'Terraform IaC 템플릿', url: 'https://github.com/k-haechan/cicd-template-repo' },
-      { label: 'AWS SDK Issue #6127', url: 'https://github.com/aws/aws-sdk-java-v2/issues/6127' },
     ],
     overview:
-      '게시물·댓글·팔로우 같은 기본 소셜 기능에 더해 <strong>실시간 채팅(WebSocket/STOMP)·알림(SSE)</strong>, <strong>보안을 최우선으로 설계한 미디어 파이프라인(S3 Presigned URL + CloudFront 서명 쿠키)</strong>, <strong>AWS와 GitHub을 한 번에 프로비저닝하는 Terraform 통합 IaC</strong>까지 풀사이클로 설계·구축한 1인 프로젝트입니다.<br><br>1인 프로젝트임에도 193개 커밋 전부를 feature/hotfix 브랜치와 <strong>PR 단위(#75까지)</strong>로 관리하고, 기능마다 JUnit5·Mockito 단위/통합 테스트와 JaCoCo 커버리지를 동반해 실무 수준의 유지보수 규율을 실천했습니다.',
+      '게시물·댓글·팔로우 같은 기본 소셜 기능에 더해 <strong>실시간 채팅(WebSocket/STOMP)·알림(SSE)</strong>, <strong>보안을 최우선으로 설계한 미디어 파이프라인(S3 Presigned URL + CloudFront 서명 쿠키)</strong>, <strong>AWS와 GitHub을 한 번에 프로비저닝하는 Terraform 통합 IaC</strong>까지 풀사이클로 설계·구축한 1인 프로젝트입니다.<br><br>기능별 브랜치와 PR로 변경 사항을 관리하고, JUnit 5와 Mockito로 단위·통합 테스트를 작성했습니다.',
     highlights: {
       title: '시스템 아키텍처 & Terraform 통합 IaC 구성',
       roles: [
@@ -276,11 +273,11 @@ const projectDetails: Record<ProjectId, ProjectDetail> = {
     stack: ['Java 21', 'Spring Boot 3.5.3', 'Spring Security', 'JWT', 'QueryDSL', 'MySQL', 'MongoDB', 'Redis', 'Flyway', 'AWS S3 · CloudFront · EC2 · RDS', 'STOMP', 'SSE', 'Terraform', 'GitHub Actions', 'Docker', 'JUnit5', 'Mockito', 'JaCoCo'],
   },
   'cotree': {
-    badge: '리뷰 조회 속도 2배+ 개선',
+    badge: '리뷰 조회 P95 500ms 목표 충족',
     type: '팀 프로젝트 (5인)',
     period: '2025.03 — 2025.05',
     tagline:
-      '개발자 역량 강화 교육 플랫폼(프로그래머스 데브코스 최종 프로젝트). 회원·인증 도메인 전반을 책임지고, EXPLAIN 분석 기반 3단계 쿼리·인덱스 최적화(복합 인덱스 + 반정규화 COUNT 제거 + QueryDSL DTO 프로젝션)로 리뷰 조회 속도를 2배 이상 개선했습니다.',
+      '개발자 역량 강화 교육 플랫폼(프로그래머스 데브코스 최종 프로젝트). 회원·인증 도메인 전반을 책임지고, EXPLAIN 분석 기반 3단계 쿼리·인덱스 최적화(복합 인덱스 + 반정규화 COUNT 제거 + QueryDSL DTO 프로젝션)로 리뷰 조회 부하 시험에서 P95 500ms 목표를 충족했습니다.',
     stackMini: 'Spring Boot 3.4 · JWT · OAuth2 · QueryDSL · MySQL · JMeter',
     metrics: [
       { val: '783ms', lab: '개선 전 평균 응답 시간' },
@@ -288,7 +285,7 @@ const projectDetails: Record<ProjectId, ProjectDetail> = {
       { val: '0회', lab: 'JWT 인증 필터 매 요청 DB 조회' },
     ],
     links: [
-      { label: 'GitHub (담당 정리 Fork)', url: 'https://github.com/k-haechan/WEB3_4_SsamMuDan_BE' },
+      { label: '담당 코드 보기', url: 'https://github.com/k-haechan/WEB3_4_SsamMuDan_BE' },
       { label: '원본 팀 저장소', url: 'https://github.com/prgrms-web-devcourse-final-project/WEB3_4_SsamMuDan_BE' },
       { label: 'Notion 협업 기록', url: 'https://witty-wedelia-088.notion.site/Cotree-Project-1d873f8767a280f9afb0fbee49d83ed4' },
     ],
@@ -301,7 +298,7 @@ const projectDetails: Record<ProjectId, ProjectDetail> = {
     highlights: {
       title: '담당 영역 & 리뷰 조회 3단계 성능 개선 흐름',
       roles: [
-        { area: '리뷰 조회 성능 최적화', role: '병목 분석 · 인덱스/쿼리 개선', stack: 'MySQL · Flyway · QueryDSL · JMeter · Prometheus · Grafana', summary: '복합 인덱스 설계 + 반정규화 COUNT(*) 제거 + DTO 프로젝션 → 응답 속도 2배+ 개선. 개선 전 평균은 783ms, 개선 후 부하 시험에서는 P95 500ms 목표 충족' },
+        { area: '리뷰 조회 성능 최적화', role: '병목 분석 · 인덱스/쿼리 개선', stack: 'MySQL · Flyway · QueryDSL · JMeter · Prometheus · Grafana', summary: '복합 인덱스 설계 + 반정규화 COUNT(*) 제거 + DTO 프로젝션. 개선 전 평균은 783ms, 개선 후 부하 시험에서는 P95 500ms 목표 충족' },
         { area: 'JWT 인증 · 보안', role: '설계 · 구현 · 리팩토링', stack: 'Spring Security · JJWT 0.12.6 · Redis', summary: 'HttpOnly 쿠키 기반 Stateless 인증 + 매 요청 DB 조회 제거(commit #263) + 로그아웃 Refresh Token Redis 블랙리스트' },
         { area: '소셜 로그인 · 이메일 인증', role: '설계 · 구현', stack: 'OAuth 2.0 (Kakao) · Spring Mail(@Async) · Redis', summary: '카카오 OAuth @EntityGraph Fetch Join 최적화 + @Async 비동기 메일 전송 + 이메일·SMS 이중 검증 회원가입' },
       ],
@@ -315,10 +312,10 @@ const projectDetails: Record<ProjectId, ProjectDetail> = {
     problems: [
       {
         tag: '성능 · DB',
-        title: '테크북 리뷰 조회 783ms 지연 → 3단계 쿼리·인덱스 최적화 (응답 속도 2배+ 개선)',
+        title: '리뷰 목록 조회 병목을 찾아 P95 500ms 목표 충족',
         problem: 'JMeter·Prometheus·Grafana 측정 결과 개선 전 평균 응답 시간은 <strong>783ms</strong>였고, 부하 시험에서 P95 목표(500ms)를 충족하지 못했습니다. <code>EXPLAIN</code> 분석 결과 ① <code>techEducation_review</code>의 Full Scan + filesort 및 N+1, ② 페이지네이션마다 실행되는 별도 <code>SELECT COUNT(*)</code>, ③ 평점·리뷰 수만 필요한 시점의 전체 엔티티 로딩이 겹쳐 있었습니다.',
         solution:
-          '① 쿼리 패턴(<code>WHERE type=? AND item=? ORDER BY created_at DESC</code>)에 1:1 매칭한 <strong>복합 인덱스</strong>를 적용하고, ② 리뷰 등록 시 누적되는 <code>totalRating / totalReviewCount</code> 반정규화 컬럼으로 <strong><code>COUNT(*)</code> 쿼리를 제거</strong>했으며, ③ <code>TechBookQueryRepository</code>·<code>TechTubeQueryRepository</code>에 <strong>QueryDSL <code>Projections.constructor</code></strong>를 적용해 3개 컬럼만 조회하도록 개선했습니다. 결과적으로 <strong>응답 속도를 2배 이상 개선</strong>해 P95 500ms 기준을 충족했습니다.',
+          '① 쿼리 패턴(<code>WHERE type=? AND item=? ORDER BY created_at DESC</code>)에 1:1 매칭한 <strong>복합 인덱스</strong>를 적용하고, ② 리뷰 등록 시 누적되는 <code>totalRating / totalReviewCount</code> 반정규화 컬럼으로 <strong><code>COUNT(*)</code> 쿼리를 제거</strong>했으며, ③ <code>TechBookQueryRepository</code>·<code>TechTubeQueryRepository</code>에 <strong>QueryDSL <code>Projections.constructor</code></strong>를 적용해 3개 컬럼만 조회하도록 개선했습니다. 개선 후 부하 시험에서 <strong>P95 500ms 목표를 충족</strong>했습니다.',
         code: `<span class="c-comment">-- V3.1__create_review_index.sql (commit #263, 본인 작성)</span>
 <span class="c-key">CREATE INDEX</span> idx_type_item_created_at
     <span class="c-key">ON</span> techEducation_review (
