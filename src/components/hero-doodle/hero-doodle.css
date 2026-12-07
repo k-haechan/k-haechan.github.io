@@ -88,7 +88,7 @@
   width: var(--interest-size);
   height: var(--interest-size);
   translate: -50% -50%;
-  opacity: 0;
+  opacity: .78;
   pointer-events: none;
   transition: opacity 160ms var(--feedback-easing);
 }
@@ -109,6 +109,49 @@
 }
 
 .doodle-character[data-active='true'] ~ .doodle-interest[data-side='right'] { animation-delay: 130ms; }
+
+.doodle-speech {
+  --speech-inset: 6px;
+  --speech-width: min(214px, calc(100% - 2 * var(--speech-inset)));
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  bottom: calc(var(--ground-offset) + var(--sprite-height) + 11px);
+  pointer-events: none;
+}
+
+.doodle-speech-bubble {
+  position: relative;
+  left: clamp(var(--speech-inset), calc(var(--speaker-position) - var(--speech-width) / 2), calc(100% - var(--speech-inset) - var(--speech-width)));
+  width: var(--speech-width);
+  padding: 2px 6px;
+  border: 1px solid var(--accent-border);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  white-space: pre;
+}
+
+.doodle-speech::after {
+  content: '';
+  position: absolute;
+  left: var(--speaker-position);
+  bottom: -3px;
+  width: 6px;
+  height: 6px;
+  border: solid var(--accent-border);
+  border-width: 0 1px 1px 0;
+  background: var(--bg);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.doodle-speech-bubble span + span {
+  animation: doodle-letter 1ms steps(1, end) var(--letter-delay) both;
+}
 
 .doodle-arrow {
   position: absolute;
@@ -167,6 +210,11 @@
   50% { transform: translateY(-4px); }
 }
 
+@keyframes doodle-letter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @keyframes orange-pulse {
   from { scale: 0.62; opacity: 0; }
   24% { opacity: 0.72; }
@@ -181,11 +229,12 @@
     height: 124px;
   }
 
+  .doodle-speech-bubble { font-size: 11px; }
   .doodle-replay { right: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .doodle-entry, .doodle-arrow { animation: none; }
+  .doodle-entry, .doodle-arrow, .doodle-speech-bubble span + span { animation: none; }
   .doodle-pulse { display: none; }
   .doodle-character, .doodle-interest { transition: none; }
   .doodle-character[data-active='true'] { transform: none; }
