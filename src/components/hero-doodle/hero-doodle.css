@@ -12,6 +12,9 @@
 .hero-doodle {
   --ground-offset: 22px;
   --sprite-height: 122px;
+  --sprite-width: calc(var(--sprite-height) * 80 / 206);
+  --interest-size: 18px;
+  --interest-gap: 9px;
   position: relative;
   width: 100%;
   max-width: 600px;
@@ -58,7 +61,7 @@
 .doodle-character {
   display: grid;
   place-items: end center;
-  width: max(44px, calc(var(--sprite-height) * 80 / 206));
+  width: max(44px, var(--sprite-width));
   height: var(--sprite-height);
   pointer-events: auto;
   transition: transform 180ms var(--feedback-easing);
@@ -66,7 +69,7 @@
 
 .doodle-character img {
   display: block;
-  width: calc(var(--sprite-height) * 80 / 206);
+  width: var(--sprite-width);
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
@@ -77,6 +80,36 @@
   transform: translateY(-4px);
 }
 
+.doodle-character:focus-visible { outline-offset: 1px; }
+
+.doodle-interest {
+  --interest-offset: calc((var(--sprite-width) + var(--interest-size)) / 2 + var(--interest-gap));
+  position: absolute;
+  width: var(--interest-size);
+  height: var(--interest-size);
+  translate: -50% -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms var(--feedback-easing);
+}
+
+.doodle-interest[data-side='left'] {
+  left: calc(50% - var(--interest-offset));
+  top: 22%;
+}
+
+.doodle-interest[data-side='right'] {
+  left: calc(50% + var(--interest-offset));
+  top: 74%;
+}
+
+.doodle-character[data-active='true'] ~ .doodle-interest {
+  opacity: 1;
+  animation: doodle-interest-float 1400ms ease-in-out 2;
+}
+
+.doodle-character[data-active='true'] ~ .doodle-interest[data-side='right'] { animation-delay: 130ms; }
+
 .doodle-arrow {
   position: absolute;
   bottom: calc(var(--sprite-height) / 2);
@@ -86,31 +119,6 @@
   line-height: 1;
   translate: -50% 50%;
   animation: doodle-fade-in 300ms var(--enter-delay) both;
-}
-
-.doodle-caption {
-  position: absolute;
-  z-index: 3;
-  bottom: calc(var(--ground-offset) + var(--sprite-height) + 6px);
-  left: 50%;
-  max-width: calc(100% - 16px);
-  padding-inline: 5px;
-  overflow: hidden;
-  color: var(--ink-2);
-  background: var(--bg);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 22px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  translate: -50%;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 130ms;
-}
-
-.doodle-caption[data-visible='true'] {
-  opacity: 1;
 }
 
 .doodle-pulse {
@@ -155,6 +163,10 @@
   to { opacity: 1; visibility: visible; }
 }
 
+@keyframes doodle-interest-float {
+  50% { transform: translateY(-4px); }
+}
+
 @keyframes orange-pulse {
   from { scale: 0.62; opacity: 0; }
   24% { opacity: 0.72; }
@@ -164,16 +176,18 @@
 @media (width < 640px) {
   .hero-doodle {
     --sprite-height: 96px;
+    --interest-size: 14px;
+    --interest-gap: 7px;
     height: 124px;
   }
 
-  .doodle-caption { font-size: clamp(10px, 3.4vw, 12px); line-height: 19px; }
   .doodle-replay { right: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .doodle-entry, .doodle-arrow { animation: none; }
   .doodle-pulse { display: none; }
-  .doodle-character, .doodle-caption { transition: none; }
+  .doodle-character, .doodle-interest { transition: none; }
   .doodle-character[data-active='true'] { transform: none; }
+  .doodle-character[data-active='true'] ~ .doodle-interest { animation: none; }
 }

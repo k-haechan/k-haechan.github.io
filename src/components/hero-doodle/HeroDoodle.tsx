@@ -52,7 +52,6 @@ export function HeroDoodle() {
     <div className="hero-doodle" ref={root} onPointerDownCapture={(event) => { pointerType.current = event.pointerType; }}
       onKeyDown={(event) => { if (event.key === 'Escape') clearSelection(); }}>
       <h1 id="portfolioTitle" className="sr-only">김해찬 포트폴리오 — 만든 서비스와 해결한 문제</h1>
-      <div className="doodle-caption" data-visible={Boolean(active)} role="status">{active?.caption}</div>
       <div className="doodle-ground" aria-hidden="true" />
       <div className="doodle-lineup" key={replayKey}>
         {DOODLE_STAGES.map((stage, index) => (
