@@ -1,22 +1,15 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
-import { DOODLE_STAGES } from '../../data/heroDoodle';
-import { AiOrbOrbit } from './AiOrbOrbit';
+import { DOODLE_STAGES, type DoodleStage } from '../../data/heroDoodle';
 import { type DoodleButtonEvents, StageCharacter } from './StageCharacter';
 import './hero-doodle.css';
-
-interface DoodleSelection {
-  kind: 'stage' | 'orb';
-  id: string;
-  caption: string;
-}
 
 export function HeroDoodle() {
   const root = useRef<HTMLDivElement>(null);
   const pointerType = useRef('');
   const [replayKey, setReplayKey] = useState(0);
-  const [hovered, setHovered] = useState<DoodleSelection | null>(null);
-  const [focused, setFocused] = useState<DoodleSelection | null>(null);
-  const [tapped, setTapped] = useState<DoodleSelection | null>(null);
+  const [hovered, setHovered] = useState<DoodleStage | null>(null);
+  const [focused, setFocused] = useState<DoodleStage | null>(null);
+  const [tapped, setTapped] = useState<DoodleStage | null>(null);
   const active = hovered ?? focused ?? tapped;
 
   useEffect(() => {
@@ -34,7 +27,7 @@ export function HeroDoodle() {
     setTapped(null);
   }
 
-  function selectionEvents(selection: DoodleSelection): DoodleButtonEvents {
+  function selectionEvents(selection: DoodleStage): DoodleButtonEvents {
     return {
       onPointerEnter: (event) => {
         if (event.pointerType === 'mouse' || event.pointerType === 'pen') setHovered(selection);
@@ -66,14 +59,8 @@ export function HeroDoodle() {
           <div className="doodle-slot" key={stage.id} style={{ '--enter-delay': `${stage.enterDelayMs}ms` } as CSSProperties}>
             {index > 0 && <span className="doodle-arrow" aria-hidden="true">→</span>}
             <StageCharacter stage={stage} active={active?.id === stage.id}
-              events={selectionEvents({ kind: 'stage', id: stage.id, caption: stage.caption })} />
-            {stage.id === 'orchestrator' && (
-              <>
-                <div className="doodle-pulse" aria-hidden="true" />
-                <AiOrbOrbit activeId={active?.kind === 'orb' ? active.id : undefined}
-                  getEvents={(id, caption) => selectionEvents({ kind: 'orb', id, caption })} />
-              </>
-            )}
+              events={selectionEvents(stage)} />
+            {stage.id === 'orchestrator' && <div className="doodle-pulse" aria-hidden="true" />}
           </div>
         ))}
       </div>
