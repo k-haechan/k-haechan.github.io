@@ -11,7 +11,7 @@
 
 .hero-doodle {
   --ground-offset: 22px;
-  --sprite-height: 110px;
+  --sprite-height: 122px;
   position: relative;
   width: 100%;
   max-width: 600px;
@@ -91,7 +91,7 @@
 .doodle-caption {
   position: absolute;
   z-index: 3;
-  top: -6px;
+  bottom: calc(var(--ground-offset) + var(--sprite-height) + 6px);
   left: 50%;
   max-width: calc(100% - 16px);
   padding-inline: 5px;
@@ -163,11 +163,11 @@
 
 @media (width < 640px) {
   .hero-doodle {
-    --sprite-height: 86px;
+    --sprite-height: 96px;
     height: 124px;
   }
 
-  .doodle-caption { top: -8px; font-size: clamp(10px, 3.4vw, 12px); line-height: 19px; }
+  .doodle-caption { font-size: clamp(10px, 3.4vw, 12px); line-height: 19px; }
   .doodle-replay { right: 6px; }
 }
 
