@@ -22,7 +22,7 @@ function Home() {
       <Header />
       <main id="home">
         <section className="hero-showcase" aria-labelledby="portfolioTitle">
-          <h1 id="portfolioTitle">결제와 인증을 설계하는 백엔드 개발자 김해찬입니다.</h1>
+          <h1 id="portfolioTitle" className="sr-only">김해찬 포트폴리오</h1>
           <HeroDoodle />
         </section>
         <ProjectCarousel />

@@ -2,6 +2,7 @@ import { type PointerEvent as ReactPointerEvent, useCallback, useEffect, useLayo
 import { PROJECT_SUMMARIES } from '../data/projects';
 
 const autoplayDelay = 4800;
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 const count = PROJECT_SUMMARIES.length;
 
 function wrap(index: number) {
@@ -20,24 +21,23 @@ export function ProjectCarousel() {
   const gesture = useRef<Gesture | null>(null);
   const suppressClick = useRef(false);
   const [selection, setSelection] = useState({ index: 0, moveFocus: false });
-  const [paused, setPaused] = useState(true);
+  const [reduceMotion, setReduceMotion] = useState(() => matchMedia(reducedMotionQuery).matches);
   const [hovering, setHovering] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [explicitPlay, setExplicitPlay] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [visible, setVisible] = useState(() => !document.hidden);
   const active = selection.index;
   const previous = wrap(active - 1);
   const next = wrap(active + 1);
-  const playing = count > 1 && !paused && (!(hovering || focused) || explicitPlay) && visible && !dragging;
+  const playing = count > 1 && !reduceMotion && !hovering && !focused && visible && !dragging;
 
   const show = useCallback((index: number) => {
     const currentSlide = shell.current?.querySelector('[data-position="current"]');
     setSelection({
       index: wrap(index),
-      moveFocus: !explicitPlay && Boolean(currentSlide?.contains(document.activeElement)),
+      moveFocus: Boolean(currentSlide?.contains(document.activeElement)),
     });
-  }, [explicitPlay]);
+  }, []);
 
   useLayoutEffect(() => {
     if (selection.moveFocus) {
@@ -52,9 +52,9 @@ export function ProjectCarousel() {
   }, [playing, selection, show]);
 
   useEffect(() => {
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const motion = matchMedia(reducedMotionQuery);
     function updateMotion(event: MediaQueryListEvent) {
-      if (event.matches) setPaused(true);
+      setReduceMotion(event.matches);
     }
     function updateVisibility() { setVisible(!document.hidden); }
 
@@ -127,15 +127,9 @@ export function ProjectCarousel() {
         }
         show(index);
       }}
-      onPointerEnter={(event) => {
-        setHovering(event.pointerType === 'mouse');
-        setExplicitPlay(false);
-      }}
+      onPointerEnter={(event) => setHovering(event.pointerType === 'mouse')}
       onPointerLeave={() => setHovering(false)}
-      onFocus={() => {
-        setFocused(true);
-        setExplicitPlay(false);
-      }}
+      onFocus={() => setFocused(true)}
       onBlur={(event) => setFocused(event.currentTarget.contains(event.relatedTarget))}
     >
       <div className="gallery-tools" role="group" aria-label="프로젝트 탐색">
@@ -145,11 +139,6 @@ export function ProjectCarousel() {
               aria-current={index === active} onClick={() => show(index)}>{project.selectorLabel}</button>
           ))}
         </div>
-        <button type="button" id="carouselToggle" data-paused={paused} aria-label={paused ? '자동 재생 시작' : '자동 재생 일시정지'}
-          onClick={() => { setPaused(!paused); setExplicitPlay(paused); }}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="pause-icon"><path d="M9 5v14m6-14v14" /></svg>
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="play-icon"><path d="m8 5 10 7-10 7z" /></svg>
-        </button>
       </div>
       <p className="sr-only" aria-live={playing ? 'off' : 'polite'}>{PROJECT_SUMMARIES[active].selectorLabel}</p>
       <div className="gallery-stage" onPointerDown={startGesture} onClickCapture={(event) => {

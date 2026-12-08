@@ -11,7 +11,7 @@ function ProjectPage({ projectId }: { projectId?: string }) {
   const project = PROJECTS[current];
   const previous = PROJECTS[(current - 1 + PROJECTS.length) % PROJECTS.length];
   const next = PROJECTS[(current + 1) % PROJECTS.length];
-  const { story, highlights, video, gallery } = project;
+  const { story, highlights, video, gallery, heroLinkCount = 2 } = project;
   const mediaTitle = video ? '발표 영상' : gallery?.length ? '서비스 화면' : '구성도';
   const originalCover = project.originalCoverPath ?? project.coverPath;
   const main = useRef<HTMLElement>(null);
@@ -64,7 +64,7 @@ function ProjectPage({ projectId }: { projectId?: string }) {
               </dl>
             )}
             <div className="case-links">
-              {project.links.slice(0, 2).map(({ url, label }) => url.startsWith('#')
+              {project.links.slice(0, heroLinkCount).map(({ url, label }) => url.startsWith('#')
                 ? <a key={url} className="case-link" href={url}>{label} ↓</a>
                 : <a key={url} className="case-link" href={url} target="_blank" rel="noopener">{label} ↗</a>)}
             </div>
@@ -118,19 +118,19 @@ function ProjectPage({ projectId }: { projectId?: string }) {
 
           <CaseSection id="sec-overview" number={4} title="개요 · 목적">
             <p className="m-overview case-overview" dangerouslySetInnerHTML={{ __html: project.overview }} />
-            <div className="m-metrics case-metrics">
-              {project.metrics.map((metric) => (
-                <div className="m-metric" key={metric.lab}>
-                  <div className="mm-val">{metric.url
-                    ? <a href={metric.url} target="_blank" rel="noopener" aria-label={metric.lab}>{metric.val} ↗</a>
-                    : metric.val}</div>
-                  <div className="mm-lab">{metric.lab}</div>
-                </div>
-              ))}
-            </div>
-            {project.links.length > 2 && (
+            {project.metrics.length > 0 && (
+              <div className="m-metrics case-metrics">
+                {project.metrics.map((metric) => (
+                  <div className="m-metric" key={metric.lab}>
+                    <div className="mm-val">{metric.val}</div>
+                    <div className="mm-lab">{metric.lab}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {project.links.length > heroLinkCount && (
               <div className="case-links">
-                {project.links.slice(2).map(({ url, label }) => (
+                {project.links.slice(heroLinkCount).map(({ url, label }) => (
                   <a key={url} className="case-link" href={url} target="_blank" rel="noopener">{label} ↗</a>
                 ))}
               </div>

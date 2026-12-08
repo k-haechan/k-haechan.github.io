@@ -160,16 +160,6 @@ section { position: relative; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
 .hero-showcase { padding: 88px 0 8px; }
-.hero-showcase h1 {
-  margin: 0 auto 48px;
-  max-width: 36em;
-  padding-inline: 24px;
-  font-size: clamp(24px, 2.6vw, 32px);
-  line-height: 1.25;
-  letter-spacing: -.045em;
-  text-align: center;
-  text-wrap: balance;
-}
 .gallery-wrap {
   --slide-width: min(66cqw, max(590px, calc((100svh - 420px) * 1.94)));
   --slide-ratio: 1.94;
@@ -260,21 +250,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); ou
 .gallery-peek-prev { left: 0; }
 .gallery-peek-next { right: 0; }
 
-#carouselToggle {
-  display: grid;
-  place-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  color: var(--ink);
-  background: var(--neutral-weak);
-  border: 0;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: background-color var(--feedback-duration) var(--feedback-easing);
-}
-#carouselToggle:hover, #carouselToggle:active { background: var(--neutral-pressed); }
-.gallery-wrap button svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.gallery-tools { display: flex; justify-content: center; align-items: center; gap: 10px; }
+.gallery-tools { display: flex; justify-content: center; }
 .gallery-selectors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .gallery-selectors button {
   padding: 0 14px;
@@ -290,13 +266,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); ou
 }
 .gallery-selectors button:hover { background: var(--neutral-weak); }
 .gallery-selectors [aria-current="true"] { color: var(--accent-strong); border-color: var(--accent-border); background: var(--accent-soft); }
-#carouselToggle .play-icon, #carouselToggle[data-paused="true"] .pause-icon { display: none; }
-#carouselToggle[data-paused="true"] .play-icon { display: block; }
 
 @media (max-width: 680px) {
   .hero-showcase { padding-top: 80px; }
   .gallery-selectors { grid-template-columns: repeat(2, 1fr); }
-  .gallery-tools { padding: 0 16px; gap: 8px; }
+  .gallery-tools { padding: 0 16px; }
   .gallery-selectors button { padding-inline: 10px; }
   .gallery-wrap { --slide-width: 81cqw; --slide-ratio: 1.36; }
   .gallery-stage { --peek-gap: 2px; }

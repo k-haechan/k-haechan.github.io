@@ -3,7 +3,6 @@ import { type ProjectId, type ProjectSummary, PROJECT_SUMMARIES } from './projec
 interface Metric {
   val: string;
   lab: string;
-  url?: string;
 }
 
 export interface GalleryImage {
@@ -31,6 +30,7 @@ interface ProjectDetail {
   originalCoverPath?: string;
   overview: string;
   links: { label: string; url: string }[];
+  heroLinkCount?: number;
   metrics: Metric[];
   highlights?: ProjectHighlights;
   gallery?: GalleryImage[];
@@ -226,13 +226,12 @@ const projectDetails: Record<ProjectId, ProjectDetail> = {
     tagline:
       '기획·개발·인프라·배포까지 혼자 책임진 SNS 서비스. 다중 DB(MySQL·MongoDB·Redis), 실시간 채팅(STOMP)·알림(SSE), CloudFront 서명 쿠키 보안 미디어 처리와 AWS SDK 오픈소스 기여(#6127), Terraform AWS+GitHub 통합 IaC까지 담았습니다.',
     stackMini: 'Spring Boot · MySQL · MongoDB · Redis · Terraform · AWS',
-    metrics: [
-      { val: '#6127', lab: 'AWS SDK에 CloudFront 서명 쿠키 정책 제약 제보', url: 'https://github.com/aws/aws-sdk-java-v2/issues/6127' },
-      { val: '5min', lab: 'Presigned URL 만료 · webp 고정' },
-    ],
+    metrics: [],
+    heroLinkCount: 3,
     links: [
       { label: 'SNS 서버 코드 보기', url: 'https://github.com/k-haechan/sns1-server' },
       { label: 'Terraform IaC 템플릿', url: 'https://github.com/k-haechan/cicd-template-repo' },
+      { label: 'AWS SDK에 CloudFront 서명 쿠키 정책 제약 제보 #6127', url: 'https://github.com/aws/aws-sdk-java-v2/issues/6127' },
     ],
     overview:
       '게시물·댓글·팔로우 같은 기본 소셜 기능에 더해 <strong>실시간 채팅(WebSocket/STOMP)·알림(SSE)</strong>, <strong>보안을 최우선으로 설계한 미디어 파이프라인(S3 Presigned URL + CloudFront 서명 쿠키)</strong>, <strong>AWS와 GitHub을 한 번에 프로비저닝하는 Terraform 통합 IaC</strong>까지 풀사이클로 설계·구축한 1인 프로젝트입니다.<br><br>기능별 브랜치와 PR로 변경 사항을 관리하고, JUnit 5와 Mockito로 단위·통합 테스트를 작성했습니다.',

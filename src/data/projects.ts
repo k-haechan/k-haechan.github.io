@@ -46,7 +46,7 @@ export const PROJECT_SUMMARIES: ProjectSummary[] = [
     story: {
       role: '개인 프로젝트 · 백엔드 및 인프라',
       headline: '링크를 알아도 비공개 사진은 열 수 없게.',
-      introduction: '이미지 업로드와 조회에 서로 다른 권한을 적용했습니다. 업로드할 때는 짧게 유효한 S3 주소를 발급하고, 조회할 때는 CloudFront가 서명 쿠키를 확인합니다. 비공개 파일 주소만 전달받은 사람은 사진을 열 수 없습니다.',
+      introduction: '이미지 업로드와 조회에 서로 다른 권한을 적용했습니다. 업로드할 때는 5분 동안만 유효한 S3 사전 서명 URL을 발급하고, 요청의 Content-Type은 WebP(image/webp)로 제한했습니다. 조회할 때는 CloudFront가 서명 쿠키를 확인하므로, 비공개 파일 주소만 전달받은 사람은 사진을 열 수 없습니다.',
       imageAlt: 'SNS Service에서 사용한 AWS 인프라 구성도',
     },
     name: 'SNS Service',
