@@ -9,6 +9,7 @@ interface Metric {
 export interface GalleryImage {
   src: string;
   caption: string;
+  fullSize?: { width: number; height: number };
 }
 
 export interface ProjectHighlights {
@@ -173,7 +174,11 @@ const projectDetails: Record<ProjectId, ProjectDetail> = {
       { src: '/images/ssafy/service-quiz.png', caption: 'AI 퀴즈 — Groq(Llama 3.3-70B) 기반 포스트 자동 생성 객관식 퀴즈 및 자동 채점' },
       { src: '/images/ssafy/service-notifications.png', caption: '실시간 알림 (SSE) — 새 공지·강의·퀴즈 생성 시 헤더 실시간 수신' },
       { src: '/images/ssafy/study-youtube-lectures.png', caption: 'YouTube 온라인 강의 채널 — 직접 제작·업로드한 백엔드 기초 & 실습 강의 5편' },
-      { src: '/images/ssafy/study-pr-review-architecture.png', caption: 'PR 인라인 코드리뷰 사례 — 레이어 책임 · RESTful 설계 · 상태코드 피드백 루프' },
+      {
+        src: '/images/ssafy/study-pr-review-architecture.png',
+        caption: 'PR 인라인 코드리뷰 사례 — 레이어 책임 · RESTful 설계 · 상태코드 피드백 루프',
+        fullSize: { width: 1182, height: 1501 },
+      },
     ],
     problems: [
       {

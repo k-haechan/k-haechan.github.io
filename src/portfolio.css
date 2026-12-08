@@ -776,7 +776,7 @@ nav#nav.subpage-nav {
   opacity: 0;
   transition: opacity 0.2s;
 }
-.case-shot-btn:hover .case-shot-zoom { opacity: 1; }
+.case-shot-btn:hover .case-shot-zoom, .case-shot-btn:focus-visible .case-shot-zoom { opacity: 1; }
 .case-shot figcaption {
   padding: 14px 16px;
   font-size: 13px;
@@ -832,6 +832,23 @@ nav#nav.subpage-nav {
   cursor: pointer;
 }
 .lightbox-close:hover { background: rgba(255,255,255,0.25); }
+.lightbox-backdrop--large {
+  align-items: flex-start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px clamp(16px, 4vw, 48px) 24px;
+}
+.lightbox-backdrop--large .lightbox-inner { max-width: 880px; }
+.lightbox-backdrop--large img { display: block; width: 100%; height: auto; max-height: none; }
+.lightbox-backdrop--large .lightbox-close {
+  position: sticky;
+  top: 0;
+  right: auto;
+  z-index: 1;
+  display: block;
+  margin: 0 0 12px auto;
+  background: var(--ink);
+}
 
 /* Case Study Pager */
 .case-pager {

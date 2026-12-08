@@ -137,6 +137,7 @@ export function ProjectMedia({ project, onOpen }: { project: Project; onOpen: (i
 }
 
 export function ScreenshotLightbox({ image, open, onClose }: { image: GalleryImage | null; open: boolean; onClose: () => void }) {
+  const backdrop = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
 
   useLayoutEffect(() => {
@@ -144,6 +145,7 @@ export function ScreenshotLightbox({ image, open, onClose }: { image: GalleryIma
     const previousFocus = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    if (backdrop.current) backdrop.current.scrollTop = 0;
     closeButton.current?.focus({ preventScroll: true });
     return () => {
       document.body.style.overflow = previousOverflow;
@@ -152,13 +154,14 @@ export function ScreenshotLightbox({ image, open, onClose }: { image: GalleryIma
   }, [open]);
 
   return (
-    <div className={`lightbox-backdrop${open ? ' open' : ''}`} id="shotLightbox" role="dialog"
+    <div className={`lightbox-backdrop${image?.fullSize ? ' lightbox-backdrop--large' : ''}${open ? ' open' : ''}`}
+      id="shotLightbox" ref={backdrop} role="dialog"
       aria-modal="true" aria-label="프로젝트 이미지" aria-hidden={!open} inert={!open}
       onKeyDown={(event) => { if (event.key === 'Escape') onClose(); if (event.key === 'Tab') event.preventDefault(); }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <div className="lightbox-inner">
         <button type="button" className="lightbox-close" id="lightboxClose" ref={closeButton} aria-label="이미지 닫기" onClick={onClose}>✕</button>
-        {image && <img id="lightboxImg" src={image.src} alt={image.caption} />}
+        {image && <img id="lightboxImg" src={image.src} alt={image.caption} {...image.fullSize} />}
         <p id="lightboxCap" className="lightbox-cap">{image?.caption}</p>
       </div>
     </div>
