@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { HeroDoodle } from '../components/hero-doodle/HeroDoodle';
 import { ContactFooter, Header } from '../components/layout/SiteLayout';
 import { ProjectCarousel } from '../components/ProjectCarousel';
+import { Snowfall } from '../components/Snowfall';
 import '../portfolio.css';
 
 function Home() {
@@ -21,6 +22,7 @@ function Home() {
     <>
       <Header />
       <main id="home">
+        <Snowfall />
         <section className="hero-showcase" aria-labelledby="portfolioTitle">
           <h1 id="portfolioTitle" className="sr-only">김해찬 포트폴리오</h1>
           <HeroDoodle />
