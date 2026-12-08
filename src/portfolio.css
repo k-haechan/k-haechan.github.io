@@ -180,6 +180,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); ou
 }
 .gallery-stage {
   --frame-inset: 12px;
+  --frame-bleed: clamp(16px, 2cqw, 28px);
   --peek-gap: 16px;
   position: relative;
   container-type: inline-size;
@@ -188,8 +189,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); ou
 .gallery-slides {
   display: grid;
   justify-items: center;
-  overflow: clip;
-  padding-top: var(--frame-inset);
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-block: var(--frame-inset) var(--frame-bleed);
 }
 .gallery-slide {
   grid-area: 1 / 1;
@@ -246,7 +248,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); ou
 .gallery-peek {
   position: absolute;
   z-index: 2;
-  bottom: calc(var(--slide-width) / var(--slide-ratio) * .05);
+  bottom: calc(var(--frame-bleed) + var(--slide-width) / var(--slide-ratio) * .05);
   width: calc((100cqw - var(--slide-width)) / 2 - var(--peek-gap));
   height: calc(var(--slide-width) / var(--slide-ratio) * .9);
   border: 0;
@@ -1114,6 +1116,15 @@ footer { border-top: 1px solid var(--line); padding: 34px 0; }
 .footer-brand { font-size: 16px; font-weight: 800; letter-spacing: -0.03em; }
 .footer-brand .dot { color: var(--brand); }
 .footer-note { font-size: 11.5px; color: var(--ink-3); }
+.contact-footer { background: var(--bg-2); padding-block: clamp(28px, 5vw, 44px); }
+.contact-footer-inner { display: grid; justify-items: center; text-align: center; }
+.contact-footer-message { font-weight: 700; text-wrap: balance; }
+.contact-footer-links { list-style: none; display: flex; justify-content: center; gap: 4px 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; font-size: .8125rem; color: var(--ink-3); }
+.contact-footer-links li + li { display: flex; align-items: center; gap: 8px; }
+.contact-footer-links li + li::before { content: ''; width: 3px; height: 3px; border-radius: var(--radius-pill); background: currentColor; }
+.contact-footer-links a { display: inline-block; padding-block: 5px; }
+.contact-footer-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.contact-footer-meta { display: grid; gap: 4px; margin-top: 16px; text-wrap: balance; }
 
 /* ═══ SCROLLBAR ═════════════════════════════════ */
 ::-webkit-scrollbar { width: 9px; }

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HeroDoodle } from '../components/hero-doodle/HeroDoodle';
-import { Header } from '../components/layout/SiteLayout';
+import { ContactFooter, Header } from '../components/layout/SiteLayout';
 import { ProjectCarousel } from '../components/ProjectCarousel';
 import '../portfolio.css';
 
@@ -27,6 +27,7 @@ function Home() {
         </section>
         <ProjectCarousel />
       </main>
+      <ContactFooter />
     </>
   );
 }

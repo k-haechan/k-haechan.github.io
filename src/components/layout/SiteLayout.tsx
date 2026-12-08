@@ -65,3 +65,22 @@ export function Footer({ linkHome = false }: { linkHome?: boolean }) {
     </footer>
   );
 }
+
+export function ContactFooter() {
+  return (
+    <footer className="contact-footer">
+      <div className="wrap contact-footer-inner">
+        <p className="contact-footer-message">인사이트 공유나 커피챗 제안은 언제든 환영합니다.</p>
+        <ul className="contact-footer-links" aria-label="연락처">
+          <li><a href="mailto:gibbm1127@naver.com">gibbm1127@naver.com</a></li>
+          <li><a href="https://github.com/k-haechan">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/kimhaechan">LinkedIn</a></li>
+        </ul>
+        <div className="footer-note contact-footer-meta">
+          <p>© 2026 Haechan Kim</p>
+          <p>Co-engineered with AI Agents</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
