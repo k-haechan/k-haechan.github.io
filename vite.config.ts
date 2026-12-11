@@ -11,6 +11,7 @@ export default defineConfig({
       input: [
         'index.html',
         'profile.html',
+        'projects/bulkuk.html',
         'projects/cotree.html',
         'projects/hakku.html',
         'projects/sns.html',

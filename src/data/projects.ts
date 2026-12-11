@@ -1,4 +1,4 @@
-export type ProjectId = 'hakku' | 'ssafy' | 'sns' | 'cotree';
+export type ProjectId = 'bulkuk' | 'hakku' | 'ssafy' | 'sns' | 'cotree';
 
 export interface ProjectSummary {
   id: ProjectId;
@@ -7,13 +7,30 @@ export interface ProjectSummary {
   selectorLabel: string;
   sub: string;
   coverPath: string;
+  coverVideoPath?: string;
   story: { role: string; headline: string; introduction: string; imageAlt: string };
 }
 
 export const PROJECT_SUMMARIES: ProjectSummary[] = [
   {
-    id: 'hakku',
+    id: 'bulkuk',
     index: '/ 01',
+    coverPath: '/images/bulkuk/01-wireframe-ux-ui.png',
+    coverVideoPath: '/videos/bulkuk-workflow-demo.mp4',
+    story: {
+      role: '1인 AI 프로덕트 워크플로우 · 풀스택 PWA',
+      headline: '기획부터 모바일 PWA 도그푸딩까지, 5단계 멀티 에이전트 워크플로우로 완결.',
+      introduction:
+        'Gemini(Neon High) 기획과 Claude × Codex(Astra) 설계 조율, Cloudflare Pages 인터랙티브 검증, TDD·Dual CI 코드베이스 이식, PWA + Orca 모바일 검증 루프까지 타치노미 맥주집 벌컥(Bulkuk)에 실제 적용한 1인 AI 프로덕트 개발 파이프라인입니다.',
+      imageAlt: '벌컥(Bulkuk) 역할별 시나리오 와이어프레임 보드와 데스크톱·모바일 PWA 인터랙티브 목업 시연 영상',
+    },
+    name: 'Bulkuk 벌컥',
+    selectorLabel: '벌컥 · AI 워크플로우',
+    sub: '1인 AI 프로덕트 워크플로우 · PWA 매장 운영 플랫폼',
+  },
+  {
+    id: 'hakku',
+    index: '/ 02',
     coverPath: '/images/hakku/02-product-detail.png',
     story: {
       role: '결제 서버 설계 · 구현',
@@ -27,7 +44,7 @@ export const PROJECT_SUMMARIES: ProjectSummary[] = [
   },
   {
     id: 'ssafy',
-    index: '/ 02',
+    index: '/ 03',
     coverPath: '/images/ssafy/service-quiz.png',
     story: {
       role: '스터디 플랫폼 백엔드 설계 · 운영',
@@ -41,7 +58,7 @@ export const PROJECT_SUMMARIES: ProjectSummary[] = [
   },
   {
     id: 'sns',
-    index: '/ 03',
+    index: '/ 04',
     coverPath: '/images/sns-preview.webp',
     story: {
       role: '개인 프로젝트 · 백엔드 및 인프라',
@@ -55,7 +72,7 @@ export const PROJECT_SUMMARIES: ProjectSummary[] = [
   },
   {
     id: 'cotree',
-    index: '/ 04',
+    index: '/ 05',
     coverPath: '/images/cotree_thumbnail.png',
     story: {
       role: '리뷰 조회 병목 분석 · 쿼리 개선',

@@ -106,15 +106,29 @@ export function ProjectMedia({ project, onOpen }: { project: Project; onOpen: (i
       {video && (
         <>
           <div className="m-video">
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${video.youtube}?rel=0`}
-              title={`${project.name} 발표 영상`}
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              loading="lazy"
-            />
+            {video.mp4 ? (
+              <video
+                src={video.mp4}
+                poster={video.poster}
+                controls
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-label={`${project.name} 데모 영상`}
+              />
+            ) : (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${video.youtube}?rel=0`}
+                title={`${project.name} 발표 영상`}
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                loading="lazy"
+              />
+            )}
           </div>
           {video.caption && <p className="m-video-cap">{video.caption}</p>}
         </>

@@ -164,8 +164,21 @@ export function ProjectCarousel() {
                     <span className="gallery-detail-link">해결 과정 보기 <span aria-hidden="true">→</span></span>
                   </div>
                   <div className="gallery-frame">
-                    <img src={project.coverPath} alt={project.story.imageAlt} draggable={false}
-                      fetchPriority={index === 0 ? 'high' : undefined} />
+                    {project.coverVideoPath && !reduceMotion ? (
+                      <video
+                        src={project.coverVideoPath}
+                        poster={project.coverPath}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                        aria-label={project.story.imageAlt}
+                      />
+                    ) : (
+                      <img src={project.coverPath} alt={project.story.imageAlt} draggable={false}
+                        fetchPriority={index === 0 ? 'high' : undefined} />
+                    )}
                   </div>
                 </a>
               </article>

@@ -34,13 +34,131 @@ interface ProjectDetail {
   metrics: Metric[];
   highlights?: ProjectHighlights;
   gallery?: GalleryImage[];
-  video?: { youtube: string; caption?: string };
+  video?: { youtube?: string; mp4?: string; poster?: string; caption?: string };
   problems: { tag: string; title: string; problem: string; solution: string; code?: string }[];
   rationale: { tech: string; reason: string }[];
   stack: string[];
 }
 
 const projectDetails: Record<ProjectId, ProjectDetail> = {
+  'bulkuk': {
+    badge: '1인 AI 프로덕트 워크플로우 · PWA',
+    type: '1인 풀스택 · AI 워크플로우',
+    period: '2026.11 — 진행 중',
+    tagline:
+      '타치노미 맥주집 벌컥(Bulkuk) 통합 매장 관리·세무 자동화 플랫폼을 구축하며 정립한 5단계 1인 AI 프로덕트 워크플로우. Gemini(Neon High) 기획, Claude × Codex(Astra) 설계 조율, Cloudflare Pages 인터랙티브 검증, TDD·Dual CI 이식, PWA + Orca 모바일 도그푸딩 루프까지 전 과정을 1인 단위로 완결했습니다.',
+    stackMini: 'Gemini · Claude · Codex · Next.js · Supabase · Cloudflare · PWA · Orca',
+    metrics: [
+      { val: '5단계', lab: '멀티 에이전트 워크플로우' },
+      { val: '31개', lab: 'M1 화면 명세 · 인터랙티브 목업' },
+      { val: 'Dual CI', lab: 'Node 22 + PostgreSQL 17 회귀 테스트' },
+    ],
+    links: [
+      { label: '라이브 와이어프레임 · 목업 보기', url: 'https://bulkuk.pages.dev/design/' },
+      { label: '데모 영상 · 워크플로우 보기', url: '#sec-media' },
+      { label: 'GitHub 저장소', url: 'https://github.com/k-haechan/bulkuk' },
+    ],
+    heroLinkCount: 2,
+    overview:
+      '송리단길 타치노미 맥주집 <strong>벌컥(Bulkuk)</strong>의 실제 매장 운영(GPS 출퇴근·오픈/마감·레시피/매뉴얼·필요 물품·근무표·월말 급여 정산)과 세무 자동화를 다루는 1인 프로덕트입니다.<br><br>특정 단일 모델에 의존하지 않고 <strong>기획(Gemini Neon High) → Bottom-up UX × Top-down UI 조율(Claude · Codex Astra) → 인터랙티브 프로토타입 배포·검증(Cloudflare Pages · Aside · chrome-devtools-mcp) → 마일스톤 기반 TDD·Dual CI 이식 → PWA + Orca 모바일 도그푸딩</strong>으로 역할을 분리해, 1인 개발로도 팀 단위의 속도와 품질을 동시에 확보하는 워크플로우를 구축·검증했습니다.',
+    highlights: {
+      title: '5단계 AI-Native 프로덕트 워크플로우 & 모델 역할 분리',
+      roles: [
+        {
+          area: '01 · 기획 · 개념 정립',
+          role: 'Gemini (Neon High)',
+          stack: 'JTBD · HMW · SCAMPER · 법규 검토',
+          summary: '브레인스토밍·법규 검토·니치 포인트 발굴 후, 직접 공감대가 있는 핵심 기능만 선별해 컨셉 일치 초기 기획서 산출',
+        },
+        {
+          area: '02 · UX × UI 설계 조율',
+          role: 'Claude × Codex (Astra)',
+          stack: 'Bottom-up 화면설계 · Top-down 테마/컴포넌트',
+          summary: 'Claude로 기능 기반 UX 화면을 역추론하고, Codex Astra로 레퍼런스 테마 → 히어로·캐러셀·모달 등 세부 요소를 단계적 고도화',
+        },
+        {
+          area: '03 · 인터랙티브 검증',
+          role: 'Aside · DevTools MCP · 직접 검수',
+          stack: 'GitHub Pages / Cloudflare Pages · Antigravity',
+          summary: '실동작 프로토타입 즉시 배포 후 AI에게 1차 사용성 검증을 위임하되, 항목별 Ask로 보고받아 추천안에 휘둘리지 않고 직접 검수',
+        },
+        {
+          area: '04–05 · 안정화 & 모바일 PWA',
+          role: 'TDD · Dual CI · Orca · PWA',
+          stack: 'Vitest · ESLint · PostgreSQL 17 · Cloudflare Workers',
+          summary: '마일스톤 단위 Red→Green TDD 이식 후, 외부에서 Orca 모바일 앱으로 지시하고 PWA 실기기 도그푸딩·에뮬레이터 E2E 반복',
+        },
+      ],
+      flowTitle: '기획부터 모바일 앱 마이그레이션까지 5단계 실행 루프',
+      flowSteps: [
+        { label: '01 · 기획 정립', text: 'Gemini(Neon High)에서 JTBD·HMW·SCAMPER로 발산하고 공감 가능한 핵심 기능만 직접 검수해 초기 기획 문서 산출' },
+        { label: '02 · 설계 조율', text: 'Claude(Bottom-up UX 역추론)와 Codex Astra(Top-down 테마→세부 컴포넌트)를 중간에서 조율해 31개 화면 SSOT 확보' },
+        { label: '03 · 프로토타입 검증', text: 'Cloudflare Pages 즉시 배포 → Aside/chrome-devtools-mcp 1차 사용성 리포트 수신 → 항목별 직접 최종 검수' },
+        { label: '04 · TDD · Dual CI', text: 'M1~M4 마일스톤 분해 후 Red→Green TDD·Lint·Git Hook 및 Node 22 + PostgreSQL 17 Dual CI로 코드베이스 이식' },
+        { label: '05 · PWA & Orca', text: 'PWA(standalone)로 모바일 도그푸딩·시장 검증 + Orca 모바일 지시/에뮬레이터 E2E → 검증된 앱만 네이티브 마이그레이션' },
+      ],
+    },
+    video: {
+      mp4: '/videos/bulkuk-workflow-demo.mp4',
+      poster: '/images/bulkuk/01-wireframe-ux-ui.png',
+      caption: 'Cloudflare Pages 라이브 시연(21.5초) — 역할별 시나리오 와이어프레임 보드 → 데스크톱 인터랙티브 목업 → 모바일 PWA(390px) 뷰 전환 및 탭 이동',
+    },
+    gallery: [
+      {
+        src: '/images/bulkuk/01-wireframe-ux-ui.png',
+        caption: 'Stage 1–2 · 기획 개념 정립 및 Bottom-up UX(Claude) × Top-down UI(Codex Astra) 조율 — 사장·매니저·크루 역할별 시나리오 와이어프레임 보드',
+      },
+      {
+        src: '/images/bulkuk/02-interactive-prototype.png',
+        caption: 'Stage 3 · Cloudflare Pages 즉시 배포 — 데스크톱(1280px) × 모바일 PWA(390px) 인터랙티브 프로토타입 & AI 1차 사용성 검증 후 직접 검수',
+      },
+      {
+        src: '/images/bulkuk/03-tdd-and-ci-guardrails.png',
+        caption: 'Stage 4 · 실제 bulkuk Red→Green TDD 커밋 로그(GPS 설정·휴게 보정·직원 이름 RPC·DB 트리거)와 Frontend + PostgreSQL 17 Dual CI 가드레일',
+      },
+      {
+        src: '/images/bulkuk/04-pwa-mobile-dogfooding.png',
+        caption: 'Stage 5 · Cloudflare Workers에 배포된 M1 모바일 PWA(테스트 계정 QA 화면 4종) 및 Orca 모바일 앱 · 에뮬레이터 E2E 검증 루프',
+      },
+    ],
+    problems: [
+      {
+        tag: '기획 · UX/UI 조율',
+        title: 'AI에게 디자인을 통째로 맡길 때 생기는 엇박자 → Bottom-up UX × Top-down UI 2단계 조율',
+        problem: '기능 설계 없이 레퍼런스만 던지면 도메인 흐름이 무너지고, 반대로 한 번에 전체 화면과 세부 컴포넌트(히어로·캐러셀·모달)까지 맡기면 완성도가 급격히 떨어집니다.',
+        solution:
+          '<strong>Claude</strong>로 핵심 기능에서 화면 동작을 역추론하는 <strong>Bottom-up UX 설계</strong>를 유연하게 잡아둔 뒤, <strong>Codex(Astra)</strong>에 Pinterest 레퍼런스를 넘겨 <strong>Top-down으로 전체 테마를 먼저 정렬</strong>하고 세부 컴포넌트를 따로 떼어 고도화했습니다. 결과물로 역할별 시나리오 와이어프레임 보드와 31개 화면 명세를 확보했습니다.',
+      },
+      {
+        tag: '사용성 검증 · Human-in-the-Loop',
+        title: '정적 시안 검증의 한계와 AI 추천 편향 → 즉시 배포 프로토타입 + 항목별 직접 검수',
+        problem: '정적 이미지 목업만으로는 실제 클릭·전환 시 느껴지는 마찰을 잡기 어렵고, AI 검증 리포트의 추천안을 그대로 수용하면 제품 고유의 의도가 흐려집니다.',
+        solution:
+          '목업을 <strong>GitHub Pages / Cloudflare Pages</strong>에 즉시 배포해 인터랙티브 프로토타입으로 전환하고, <strong>Aside(Claude·Codex) · chrome-devtools-mcp(Antigravity)</strong>에 1차 사용성 검증을 위임했습니다. 보고받은 이슈는 하나씩 질문(Ask)하게 하되 <strong>추천안에 휘둘리지 않고 직접 최종 검수</strong>하는 원칙을 유지했습니다.',
+      },
+      {
+        tag: '품질 · 가드레일',
+        title: '빠른 AI 구현 속도에 따른 회귀 버그 위험 → 마일스톤 분해 + Red→Green TDD & Dual CI',
+        problem: '프로토타입을 실제 코드베이스로 옮길 때 AI가 기존 정책(근태 보정·권한 경계·DB 열 보호)을 깨뜨리는 회귀 버그가 발생하기 쉽습니다.',
+        solution:
+          '기능을 <strong>M1~M4 마일스톤</strong> 단위로 쪼개 문제 재현 테스트(<code>test(...)</code>)를 먼저 커밋한 뒤 구현(<code>fix/feat(...)</code>)하는 <strong>TDD 루프</strong>를 적용했습니다. <code>ci.yml</code>에서 <strong>Node 22(Typecheck·ESLint·Vitest·Build)</strong>와 <strong>PostgreSQL 17(마이그레이션·RPC/RLS 회귀 테스트)</strong>을 Dual CI로 강제해 안정성을 확보했습니다.',
+      },
+      {
+        tag: '모바일 배포 · 도그푸딩',
+        title: '스토어 심사·네이티브 빌드의 무거운 검증 사이클 → PWA-First + Orca 외부 개발 루프',
+        problem: '웹은 가벼운 CI/CD 배포로 외부에서도 바로 도그푸딩이 가능하지만, 모바일 앱은 처음부터 네이티브로 구축하면 초기 시장 검증과 반복 수정 비용이 크게 늘어납니다.',
+        solution:
+          '<code>manifest.json</code>(<code>standalone</code>) 기반 <strong>PWA</strong>로 먼저 모바일 완성도를 높이고 시장 테스트를 진행했습니다. 이동 중에는 <strong>Orca 모바일 앱</strong>으로 지시하고 실기기 PWA에서 직접 도그푸딩하며, 반복 테스트는 <strong>Orca 에뮬레이터 E2E</strong>에 위임해 검증이 완료된 앱만 네이티브·크로스플랫폼으로 마이그레이션하는 전략을 정립했습니다.',
+      },
+    ],
+    rationale: [
+      { tech: 'Gemini (Neon High) 기획', reason: 'JTBD·HMW·SCAMPER 기반 발산과 법규 검토·긴 세션 맥락 유지에 강점. 공감 가능한 핵심 기능만 직접 선별해 후반부 수정 비용을 원천 절감.' },
+      { tech: 'Claude × Codex (Astra)', reason: 'UX 논리 역추론(Bottom-up)은 Claude에, 레퍼런스 기반 테마·컴포넌트 시각 완성도(Top-down)는 Codex Astra에 분리 위임해 각 모델 강점을 극대화.' },
+      { tech: 'Cloudflare Workers + Supabase', reason: '초기 검증 단계에서 빠른 배포와 DB/Auth/Storage 통합에 유리. 단, 아키텍처 마이그레이션 비용을 고려해 ADR과 2단계 환경(<code>dev</code>/<code>prod</code>)으로 경계를 명확히 설계.' },
+      { tech: 'PWA-First → 검증 후 마이그레이션', reason: 'PWA로 웹 수준의 배포·도그푸딩 속도를 모바일에 적용해 시장 검증을 끝낸 뒤 이관. Python→Rust 포팅처럼 스펙과 검증 루프가 탄탄하면 AI 시대 마이그레이션 비용은 충분히 통제 가능.' },
+    ],
+    stack: ['Gemini (Neon High)', 'Claude', 'Codex (Astra)', 'Antigravity', 'Aside', 'Orca', 'chrome-devtools-mcp', 'Next.js', 'TypeScript', 'Supabase', 'PostgreSQL 17', 'Cloudflare Workers', 'Cloudflare Pages', 'PWA', 'Vitest', 'ESLint', 'GitHub Actions'],
+  },
   'hakku': {
     badge: 'SSAFY 최우수상 · 서울 17반 1등',
     type: '팀 프로젝트 (페어프로그래밍)',

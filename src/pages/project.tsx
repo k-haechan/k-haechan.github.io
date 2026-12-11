@@ -12,7 +12,7 @@ function ProjectPage({ projectId }: { projectId?: string }) {
   const previous = PROJECTS[(current - 1 + PROJECTS.length) % PROJECTS.length];
   const next = PROJECTS[(current + 1) % PROJECTS.length];
   const { story, highlights, video, gallery, heroLinkCount = 2 } = project;
-  const mediaTitle = video ? '발표 영상' : gallery?.length ? '서비스 화면' : '구성도';
+  const mediaTitle = video && gallery?.length ? '데모 영상 · 워크플로우 화면' : video ? '발표 영상' : gallery?.length ? '서비스 화면' : '구성도';
   const originalCover = project.originalCoverPath ?? project.coverPath;
   const main = useRef<HTMLElement>(null);
   const [shot, setShot] = useState<{ image: GalleryImage | null; open: boolean }>({ image: null, open: false });

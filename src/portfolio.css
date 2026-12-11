@@ -206,13 +206,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); ou
   background: var(--bg-2);
   transition: opacity .25s var(--feedback-easing), transform .25s var(--feedback-easing), box-shadow .25s var(--feedback-easing);
 }
-.gallery-frame img {
+.gallery-frame img,
+.gallery-frame video {
   display: block;
   width: 100%;
   aspect-ratio: var(--slide-ratio);
   object-fit: contain;
   user-select: none;
 }
+[data-project="bulkuk"] .gallery-frame video,
+[data-project="bulkuk"] .gallery-frame img { object-fit: contain; background: #151715; }
 [data-project="hakku"] .gallery-frame img { object-fit: cover; object-position: center 28%; }
 .gallery-caption {
   padding: 17px 0 11px;
@@ -251,7 +254,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); ou
 .gallery-peek-next { right: 0; }
 
 .gallery-tools { display: flex; justify-content: center; }
-.gallery-selectors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.gallery-selectors { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 .gallery-selectors button {
   padding: 0 14px;
   min-height: 44px;
@@ -882,8 +885,11 @@ nav#nav.subpage-nav {
   background: #000;
   border: 1px solid var(--line);
 }
-.m-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.m-video iframe,
+.m-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
 .m-video-cap { font-size: 13px; color: var(--ink-3); margin-top: 12px; line-height: 1.5; }
+.m-video + .case-gallery,
+.m-video-cap + .case-gallery { margin-top: 28px; }
 
 .m-overview { font-size: 15.5px; line-height: 1.88; color: var(--ink-2); }
 .m-overview strong { color: var(--ink); font-weight: 600; }
