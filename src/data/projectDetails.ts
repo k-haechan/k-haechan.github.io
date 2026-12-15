@@ -52,7 +52,7 @@ const projectDetails: Record<ProjectId, ProjectDetail> = {
       { val: '5단계', lab: '멀티 에이전트 워크플로우' },
       { val: '31개', lab: 'M1 화면 명세 · 인터랙티브 목업' },
       { val: 'Dual CI', lab: 'Node 22 + PostgreSQL 17 회귀 테스트' },
-      { val: '95건', lab: '역할별 E2E · 웹 전체 + iOS·Android 핵심 항목' },
+      { val: '95건', lab: '역할별 E2E 시나리오 · 웹 90건 통과' },
     ],
     links: [
       { label: '라이브 와이어프레임 · 목업 보기', url: 'https://bulkuk.pages.dev/design/' },
@@ -156,7 +156,7 @@ const projectDetails: Record<ProjectId, ProjectDetail> = {
         title: '개발자가 상주하지 않는 매장에 넘기기 → E2E·자동 리뷰로 릴리스를 지키고, 현장 검증은 prod 첫 주 운영으로',
         problem: '실제 매장 사장님께 넘기는 제품이라 개발자가 매장에 가서 실기기 검증과 계정 이관을 직접 챙기기 어렵습니다. 테스트 환경에서 현장 검증을 하려면 사장님 계정을 테스트 환경에 연결하고 시험용 기록까지 만들어야 했습니다.',
         solution:
-          '릴리스 전에는 역할별 <strong>E2E 95건</strong>을 웹에서 실행하고 그중 핵심·기기별 항목은 <strong>iOS·Android 에뮬레이터</strong>에서도 확인했으며, 모든 PR에 <strong>CodeRabbit 자동 리뷰</strong>를 붙여 지적마다 코드로 근거를 확인한 뒤 반영했습니다. 매장 현장 검증은 <strong>ADR</strong>로 결정해 인계 후 <code>prod</code> 첫 주 실제 운영으로 대신하고, 인계 절차는 <strong>AI 에이전트가 단계별로 안내하되 원격 실행·비밀값 접근은 하지 않는 런북</strong>과 사장님용 휴대폰 안내 페이지로 정리했습니다.',
+          '릴리스 전에는 역할별 <strong>E2E 시나리오 95건</strong>을 웹에서 돌려 90건 통과를 확인하고, 핵심·기기별 항목은 <strong>iOS·Android 에뮬레이터</strong>에서도 확인했습니다. 인계 준비 단계부터는 <strong>CodeRabbit 자동 리뷰</strong>를 도입해 PR마다 지적을 코드로 확인한 뒤 반영했습니다. 매장 현장 검증은 <strong>ADR</strong>로 결정해 인계 후 <code>prod</code> 첫 주 실제 운영으로 대신하고, 인계 절차는 <strong>AI 에이전트가 단계별로 안내하되 원격 실행·비밀값 접근은 하지 않는 런북</strong>과 사장님용 휴대폰 안내 페이지로 정리했습니다.',
       },
     ],
     rationale: [
