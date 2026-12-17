@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Footer, Header, ScrollProgress } from '../components/layout/SiteLayout';
-import { AxPatternTabs, Skills } from '../components/profile/ProfileSections';
+import { CurrentFocus, Skills } from '../components/profile/ProfileSections';
 import { Terminal } from '../components/profile/Terminal';
 import { usePageSections } from '../hooks/usePageSections';
 import '../portfolio.css';
@@ -19,8 +19,8 @@ function Profile() {
           <div>
             <p className="profile-role">백엔드 개발자</p>
             <h1>김해찬</h1>
-            <p className="profile-lead">학꾸의 결제 서버를 설계했고, 20명이 사용하는 스터디 플랫폼의 백엔드를 운영했습니다.</p>
-            <p className="profile-focus">지금은 AI 에이전트가 작업을 주고받을 때 목표와 검증 기준을 어떻게 전달할지 실험하고 있습니다.</p>
+            <p className="profile-lead">암호 모듈부터 백엔드, 프론트엔드, 인프라까지 직접 다뤄 본 경험으로 시스템 전체를 보고 설계합니다.</p>
+            <p className="profile-focus">요즘은 AI로 빠르게 만든 코드를 어떻게 믿을 수 있을지 고민합니다. 그래서 설계 결정을 기록으로 남기고, 테스트를 먼저 쓰며 개발하고 있습니다.</p>
             <a className="nav-button" href="/이력서.pdf" target="_blank" rel="noopener">이력서 PDF 보기 <span aria-hidden="true">↗</span></a>
           </div>
           <img src="/images/profile.jpg" alt="김해찬 프로필 사진" className="about-photo-img" />
@@ -40,10 +40,7 @@ function Profile() {
               <span className="sec-line"></span>
             </div>
 
-            <div className="ax-panel reveal" id="axPanel">
-              <h3 className="ax-title">AI 에이전트에게 작업을 맡기는 7단계</h3>
-              <AxPatternTabs />
-            </div>
+            <CurrentFocus />
           </div>
         </section>
 

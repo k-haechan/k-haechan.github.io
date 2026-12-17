@@ -288,8 +288,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); ou
 
 .profile-main { padding-top: 105px; }
 .profile-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; }
-.profile-lead { max-width: 32em; margin: 20px 0 8px; font-size: clamp(18px, 2vw, 22px); line-height: 1.55; font-weight: 650; }
-.profile-focus { max-width: 37em; margin-bottom: 20px; color: var(--ink-2); }
+.profile-lead { word-break: keep-all; max-width: 32em; margin: 20px 0 8px; font-size: clamp(18px, 2vw, 22px); line-height: 1.55; font-weight: 650; }
+.profile-focus { word-break: keep-all; max-width: 37em; margin-bottom: 20px; color: var(--ink-2); }
 .profile-header h1 { font-size: clamp(40px, 6vw, 68px); letter-spacing: -.07em; line-height: 1.1; }
 .profile-role { color: var(--ink-3); margin-bottom: 8px; }
 .profile-jump { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 24px; padding-top: 8px; padding-bottom: 8px; border-block: 1px solid var(--line); }
@@ -309,92 +309,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); ou
   border-radius: 18px;
   box-shadow: 0 18px 40px rgba(23,23,25,0.1);
 }
-.ax-panel {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: clamp(28px, 4vw, 44px);
-  box-shadow: 0 12px 36px rgba(23,23,25,0.04);
-}
-.ax-title {
-  margin-bottom: 24px;
-  font-size: clamp(20px, 2.6vw, 26px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.25;
-}
-.ax-steps {
+.focus-text {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
-}
-.ax-step-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  padding: 14px 13px;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--line);
-  background: var(--bg-2);
-  color: var(--ink);
-  cursor: pointer;
-  text-align: left;
-  transition: background-color var(--feedback-duration) var(--feedback-easing);
-}
-.ax-step-btn:hover { background: var(--neutral-pressed); }
-.ax-step-btn.active {
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-  color: var(--accent-strong);
-}
-.ax-step-num {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--accent);
-}
-.ax-step-btn.active .ax-step-num { color: inherit; }
-.ax-step-key {
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.ax-step-ko {
-  font-size: 11px;
-  color: var(--ink-3);
-  line-height: 1.3;
-}
-.ax-step-btn.active .ax-step-ko { color: inherit; }
-
-.ax-detail {
-  background: var(--bg-2);
-  border-radius: 12px;
-  padding: 18px 22px;
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.ax-detail-tag {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 4px 10px;
-  border-radius: 6px;
-  white-space: nowrap;
-}
-.ax-detail-body {
-  font-size: 14px;
-  line-height: 1.7;
+  gap: 14px;
+  max-width: 42em;
+  font-size: 17px;
+  line-height: 1.75;
   color: var(--ink-2);
-  flex: 1;
-  min-width: min(240px, 100%);
+  word-break: keep-all;
 }
-.ax-detail-body strong { color: var(--ink); font-weight: 700; }
 
 /* ═══ SKILLS ════════════════════════════════════ */
 #skills { padding: 104px 0; background: var(--bg-2); }
@@ -1240,8 +1163,6 @@ footer { border-top: 1px solid var(--line); padding: 34px 0; }
 
 /* ═══ RESPONSIVE ════════════════════════════════ */
 @media (max-width: 960px) {
-
-  .ax-steps { grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); }
 
   .career-grid { grid-template-columns: 1fr; gap: 44px; }
   .skill-row { grid-template-columns: 1fr; gap: 12px; }
