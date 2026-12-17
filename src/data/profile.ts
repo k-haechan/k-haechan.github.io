@@ -16,48 +16,9 @@ export const SKILLS: [category: string, items: string[], featured: string[]][] =
   ['Docs & Collab', ['SpringDoc / Swagger', 'Git', 'Issue · PR Template', 'Slack', 'Notion'], []],
 ];
 
-/* ── Current Focus: AI Workflow Control Patterns ── */
-export const AX_PATTERNS = [
-  {
-    step: '01',
-    key: 'Intent',
-    ko: '의도 정의',
-    desc: '무엇을 왜 해결하는지 최종 목표와 성공 기준을 먼저 고정해 AI가 방향을 잃지 않도록 기준점을 세웁니다.',
-  },
-  {
-    step: '02',
-    key: 'Context',
-    ko: '맥락 구조화',
-    desc: '도메인 경계·제약 조건·기존 코드베이스의 사실관계를 선별해 주입함으로써 추측성 출력을 차단합니다.',
-  },
-  {
-    step: '03',
-    key: 'ADR',
-    ko: '아키텍처 결정 기록',
-    desc: '대안과 트레이드오프를 의사결정 기록으로 남겨 AI와 사람 모두가 동일한 설계 원칙 위에서 판단하게 합니다.',
-  },
-  {
-    step: '04',
-    key: 'Spec',
-    ko: '명세 구체화',
-    desc: 'API 계약·상태 전이·예외 경계 조건을 명확한 스펙으로 분리해 모호한 구현 여지를 제거합니다.',
-  },
-  {
-    step: '05',
-    key: 'Plan',
-    ko: '실행 계획 수립',
-    desc: '의존성과 리스크를 기준으로 검증 가능한 단위 작업 순서를 설계해 구현 전 사고 흐름을 점검합니다.',
-  },
-  {
-    step: '06',
-    key: 'Backlog',
-    ko: '작업 단위 분리',
-    desc: '지금 해결할 핵심 병목과 후속 과제를 분리해 컨텍스트 비대화와 범위 이탈(Scope Creep)을 막습니다.',
-  },
-  {
-    step: '07',
-    key: 'Guardrail',
-    ko: '검증 · 안전장치',
-    desc: '테스트·정적 규칙·보안 불변식 등 가드레일로 결과물을 자동 검증해 의도대로 동작함을 보증합니다.',
-  },
+/* ── 현재 관심사 (프로필 페이지 · 터미널 공용) ── */
+export const CURRENT_FOCUS = [
+  '요즘은 기획부터 개발, 운영까지 AI를 적극적으로 활용하고 있습니다.',
+  '프로젝트에 쓸 마스코트와 샘플 데이터, 홍보 영상도 생성 AI로 만들고, 개인적으로도 이것저것 실험해 봅니다.',
+  '여러 모델과 도구를 직접 써 보며 장단점을 익히고, 문제에 맞는 도구를 고를 수 있도록 경험을 쌓고 있습니다.',
 ];

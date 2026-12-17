@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Footer, Header, ScrollProgress } from '../components/layout/SiteLayout';
-import { AxPatternTabs, Skills } from '../components/profile/ProfileSections';
+import { CurrentFocus, Skills } from '../components/profile/ProfileSections';
 import { Terminal } from '../components/profile/Terminal';
 import { usePageSections } from '../hooks/usePageSections';
 import '../portfolio.css';
@@ -40,10 +40,7 @@ function Profile() {
               <span className="sec-line"></span>
             </div>
 
-            <div className="ax-panel reveal" id="axPanel">
-              <h3 className="ax-title">AI 에이전트에게 작업을 맡기는 7단계</h3>
-              <AxPatternTabs />
-            </div>
+            <CurrentFocus />
           </div>
         </section>
 

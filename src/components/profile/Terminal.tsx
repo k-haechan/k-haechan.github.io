@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { AX_PATTERNS, SKILLS } from '../../data/profile';
+import { CURRENT_FOCUS, SKILLS } from '../../data/profile';
 import { PROJECT_SUMMARIES } from '../../data/projects';
 
 const sequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
@@ -89,7 +89,6 @@ export function Terminal() {
       print('ok', '  김해찬 (Kim Haechan)');
       print('', '  Role    : Backend Developer · AX');
       print('', '  Focus   : AI 생산성 극대화 & 워크플로우 병목 해결');
-      print('', '  Patterns: Intent · Context · ADR · Spec · Plan · Backlog · Guardrail');
       print('', '  AI Tools: Claude, ChatGPT, Antigravity, Orca, Aside, Gemini, NotebookLM');
       print('', '  Major   : 국민대 정보보안암호수학과');
       print('', '  Email   : gibbm1127@naver.com');
@@ -120,16 +119,12 @@ export function Terminal() {
     'cat about'() {
       print('', '');
       print('ok', '  AI 워크플로우의 병목을 해결하고, 시스템으로 구조화하는 백엔드 개발자.');
-      print('', '  Intent·Context·ADR·Spec·Plan·Backlog·Guardrail 패턴으로 AI의 사고를 제어하며,');
       print('', '  도메인과 기술에 대한 깊은 이해를 바탕으로 개발과 삶을 AX하고 있습니다.');
       print('', '');
     },
     'cat ax'() {
       print('', '');
-      AX_PATTERNS.forEach(p => {
-        print('cmd', `  [${p.step}] ${p.key} (${p.ko})`);
-        print('',    `      ${p.desc}`);
-      });
+      CURRENT_FOCUS.forEach(text => print('', `  ${text}`));
       print('', '');
     },
     'cat skills'() { commands.skills?.(); },
